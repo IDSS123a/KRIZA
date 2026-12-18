@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>POVJERLJIVO – PU IDSS Krizni plan, Raspored i Izvještaji (2026/2027)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --idss-navy: #035EA1;
+    --idss-dark: #0b2a4a;
+    --idss-cyan: #08ABE6;
+    --idss-tint: #EAF2F8;
+    --idss-mint: #E2EFDA;
+    --idss-border: #8EA9C1;
+    --idss-red: #B91C1C;
+    --text-main: #111827;
+  }
+  html, body {
+    width: 100%;
+    min-height: 100dvh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Calibri", Roboto, Arial, sans-serif;
+    background: #ffffff;
+    color: var(--text-main);
+    font-size: 13.5px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ── PIN LOCK SCREEN ── */
+  #lockScreen {
+    min-height: 100dvh;
+    width: 100%;
+    background: linear-gradient(135deg, #0b2a4a 0%, #035EA1 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .lock-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    text-align: center;
+  }
+  .lock-badge {
+    display: inline-block;
+    background: #FEE2E2;
+    color: var(--idss-red);
+    border: 1px solid #FCA5A5;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.7px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin: 14px 0 10px;
+    text-transform: uppercase;
+  }
+  .lock-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--idss-dark);
+    margin-bottom: 6px;
+  }
+  .lock-sub {
+    font-size: 13px;
+    color: #4B5563;
+    margin-bottom: 18px;
+  }
+  .lock-input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 18px;
+    letter-spacing: 6px;
+    text-align: center;
+    border: 2px solid #CBD5E1;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-family: inherit;
+    outline: none;
+  }
+  .lock-input:focus { border-color: var(--idss-navy); }
+  .lock-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--idss-navy);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .lock-btn:hover { background: var(--idss-dark); }
+  .lock-error {
+    color: var(--idss-red);
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-top: 10px;
+    min-height: 18px;
+  }
+
+  /* ── PROTECTED APP SHELL (FULL-WIDTH EDGE-TO-EDGE ON DESKTOP/LAPTOP) ── */
+  #protectedApp { display: none; width: 100%; }
+  body.unlocked #lockScreen { display: none; }
+  body.unlocked #protectedApp { display: block; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background: var(--idss-dark);
+    color: #fff;
+    padding: 10px max(16px, env(safe-area-inset-left)) 10px max(16px, env(safe-area-inset-right));
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+  }
+  .topbar-inner {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .topbar-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .conf-pill {
+    background: var(--idss-red);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .btn-pdf { background: var(--idss-cyan); color: #fff; }
+  .btn-pdf svg { width: 16px; height: 16px; fill: currentColor; }
+  .btn-lock { background: rgba(255,255,255,0.16); color: #fff; }
+
+  .nav-tabs {
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-tab {
+    flex: 1 1 auto;
+    background: rgba(255, 255, 255, 0.12);
+    color: #E2E8F0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+  }
+  .nav-tab:hover { background: rgba(255, 255, 255, 0.22); color: #fff; }
+  .nav-tab.active {
+    background: #ffffff;
+    color: var(--idss-dark);
+    border-color: #ffffff;
+  }
+
+  /* ── FULL-WIDTH DOCUMENT CONTAINER ── */
+  .sheet-wrap { width: 100%; margin: 0; padding: 0; }
+  .tab-panel { display: none; width: 100%; }
+  .tab-panel.active { display: block; }
+
+  .doc-page {
+    width: 100%;
+    background: #ffffff;
+    padding: 28px 36px 28px;
+    border-bottom: 6px solid #E5ECF3;
+  }
+
+  .doc-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .idss-brand-lockup { display: flex; align-items: center; gap: 10px; }
+  .idss-wordmark { font-size: 12px; font-weight: 700; line-height: 1.15; color: #111827; }
+  .doc-meta-line { font-size: 11.5px; color: #1F2937; margin-top: 8px; line-height: 1.45; }
+  .doc-conf-stamp {
+    border: 2px solid var(--idss-red);
+    color: var(--idss-red);
+    font-weight: 800;
+    font-size: 11.5px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .doc-title {
+    color: var(--idss-navy);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 8px 0 4px;
+    line-height: 1.25;
+  }
+  .doc-subtitle {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 16px;
+  }
+
+  .sec-head {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #111827;
+    margin: 22px 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--idss-cyan);
+  }
+  .sub-head {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--idss-navy);
+    margin: 14px 0 6px;
+  }
+  .article-hdr {
+    font-weight: 700;
+    color: var(--idss-dark);
+    margin: 14px 0 4px;
+    font-size: 13.5px;
+  }
+  p { margin-bottom: 8px; text-align: justify; }
+  ul, ol { margin: 4px 0 10px 22px; }
+  li { margin-bottom: 5px; text-align: justify; }
+
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 8px 0 14px;
+  }
+
+  table.idss-kv {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.idss-kv td, table.idss-kv th {
+    border: 1px solid var(--idss-border);
+    padding: 7px 10px;
+    vertical-align: top;
+    text-align: left;
+  }
+  table.idss-kv td.kv-label {
+    width: 28%;
+    background: var(--idss-tint);
+    color: #1E3A5F;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.25px;
+  }
+
+  table.idss-grid {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.idss-grid th, table.idss-grid td {
+    border: 1px solid var(--idss-border);
+    padding: 7px 9px;
+    vertical-align: top;
+  }
+  table.idss-grid th {
+    background: var(--idss-tint);
+    color: var(--idss-dark);
+    font-weight: 700;
+    text-align: center;
+  }
+  .td-center { text-align: center; }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: var(--idss-tint);
+    border: 1px solid var(--idss-border);
+    border-radius: 6px;
+  }
+  .filter-bar input, .filter-bar select {
+    padding: 8px 10px;
+    border: 1px solid var(--idss-border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+    min-width: 240px;
+    flex: 1 1 240px;
+    max-width: 420px;
+  }
+
+  .tt-card { margin-bottom: 20px; page-break-inside: avoid; }
+  table.tt-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 12px;
+  }
+  table.tt-table th, table.tt-table td {
+    border: 1px solid #9DB2C6;
+    padding: 6px 5px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  table.tt-table .tt-banner {
+    background: var(--idss-navy);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: left;
+    padding: 7px 10px;
+  }
+  table.tt-table .tt-days th {
+    background: var(--idss-cyan);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  table.tt-table .tt-time {
+    background: #F4F8FC;
+    font-weight: 600;
+    width: 14%;
+    white-space: nowrap;
+  }
+  table.tt-table td.nach-cell {
+    background: var(--idss-mint);
+    font-weight: 600;
+  }
+  .tt-subj { font-weight: 700; color: #0B2A4A; display: block; }
+  .tt-tchr { font-size: 11px; color: #374151; }
+
+  .alert-box {
+    background: #FEF3C7;
+    border-left: 4px solid #D97706;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 12.5px;
+  }
+
+  .sig-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 34px;
+    padding-top: 8px;
+    gap: 24px;
+  }
+  .sig-box {
+    width: 42%;
+    text-align: center;
+    border-top: 1px solid #111827;
+    padding-top: 6px;
+    font-size: 12.5px;
+  }
+
+  .doc-footer {
+    margin-top: 24px;
+    padding-top: 8px;
+    border-top: 1px solid #CBD5E1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: #4B5563;
+    gap: 12px;
+  }
+  .hallo-badge {
+    font-weight: 800;
+    font-size: 10px;
+    line-height: 1.05;
+    color: #9CA3AF;
+    text-align: left;
+    flex-shrink: 0;
+    letter-spacing: 0.4px;
+  }
+
+  /* ── PRINT / UNIFIED PDF EXPORT (ONLY IF UNLOCKED!) ── */
+  @media print {
+    body.locked #lockScreen,
+    body.locked #protectedApp { display: none !important; }
+    body.unlocked { background: #ffffff !important; padding: 0 !important; font-size: 10pt; }
+    .topbar, .filter-bar { display: none !important; }
+    .sheet-wrap { width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    body.unlocked .tab-panel { display: block !important; }
+    .doc-page {
+      box-shadow: none !important;
+      border: none !important;
+      padding: 10px 14px !important;
+      margin: 0 !important;
+      page-break-after: always;
+    }
+    .tab-panel:last-child .doc-page:last-child { page-break-after: auto; }
+    table.idss-kv, table.idss-grid, table.tt-table { min-width: 100% !important; }
+    table, tr, .tt-card { page-break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+
+  @media (max-width: 768px) {
+    .doc-page { padding: 16px 12px; }
+    .doc-title { font-size: 18px; }
+    .nav-tab { flex: 1 1 48%; font-size: 12px; padding: 8px 8px; }
+    .sig-row { flex-direction: column; }
+    .sig-box { width: 100%; margin-top: 18px; }
+  }
+</style>
+</head>
+<body class="locked">
+
+  <!-- PIN LOCK OVERLAY -->
+  <div id="lockScreen">
+    <div class="lock-card">
+      <div style="display:flex;justify-content:center;" data-logo></div>
+      <div class="lock-badge">POVJERLJIVO – POSLOVNA TAJNA</div>
+      <div class="lock-title">Privatna ustanova IDSS Sarajevo</div>
+      <div class="lock-sub">Za pristup Kriznom planu, rasporedima i stručnim izvještajima unesite pristupni PIN.</div>
+      <input type="password" id="pinInput" class="lock-input" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" />
+      <button type="button" class="lock-btn" id="unlockBtn">Otključaj dokument</button>
+      <div class="lock-error" id="pinError"></div>
+    </div>
+  </div>
+
+  <!-- PROTECTED APPLICATION -->
+  <div id="protectedApp">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <span class="conf-pill">POVJERLJIVO – POSLOVNA TAJNA</span>
+          <span>PU IDSS Sarajevo · Krizni plan i Prilozi (2026/2027)</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-pdf" onclick="downloadUnifiedPDF()">
+            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            <span>Preuzmi PDF</span>
+          </button>
+          <button class="btn btn-lock" onclick="lockDocument()">Zaključaj</button>
+        </div>
+      </div>
+      <div class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="plan">1. Krizni plan</button>
+        <button class="nav-tab" data-tab="tt-teachers">2. Raspored: Nastavnici (20)</button>
+        <button class="nav-tab" data-tab="tt-classes">3. Raspored: Razredi (9)</button>
+        <button class="nav-tab" data-tab="rep-pedagog">4. Izvještaji pedagoga (10–11/26)</button>
+        <button class="nav-tab" data-tab="rep-psiholog">5. Izvještaji psihologa (10–11/26)</button>
+      </div>
+    </div>
+
+    <div class="sheet-wrap">
+
+      <!-- ================================================================
+           TAB 1: KRIZNI PLAN (JEDINI KRIZNI PLAN, U CIJELOSTI)
+      ================================================================ -->
+      <section class="tab-panel active" id="tab-plan">
+        <div class="doc-page">
+          <div class="doc-header">
+            <div>
+              <div class="idss-brand-lockup" data-logo></div>
+              <div class="doc-meta-line">Broj: ______________________<br>Sarajevo, 18. decembar 2026.</div>
+            </div>
+            <div class="doc-conf-stamp">POVJERLJIVO – POSLOVNA TAJNA</div>
+          </div>
+
+          <div class="doc-title">Krizni plan operativne, kadrovske, pedagoške i finansijske sanacije</div>
+          <div class="doc-subtitle">PU „Internationale Deutsche Schule Sarajevo“ · Školska 2026/2027. godina (Verzije A, B i C · Komunikacioni protokol · Hodogram)</div>
+
+          <div class="sec-head">I. OPĆE ODREDBE, POLAZNO STANJE I KORELACIONA DIJAGNOZA KRIZE</div>
+
+          <div class="article-hdr">Član 1. (Predmet i strateški ciljevi)</div>
+          <p>(1) Ovim Kriznim planom utvrđuju se jedinstvene, međusobno usklađene mjere za period od <strong>18.12.2026. do 01.03.2027. godine</strong> (sa stabilizacijom do kraja školske 2026/2027. godine), s ciljem:</p>
+          <ol>
+            <li>trenutnog zaustavljanja odliva učenika i sprečavanja lančanih ispisa u osnovnoj školi i povezanom vrtiću IDSS Preschool (IMH);</li>
+            <li>rješavanja kadrovskih i metodičkih slabosti u nastavi uz očuvanje punog fonda od <strong>35 časova sedmično</strong> u svakom razredu (1–9);</li>
+            <li>uklanjanja neefikasnog, dupliciranog stručno-savjetodavnog aparata i povratka jasne linije odgovornosti (<strong>Direktor → Pedagog → Nastavnici</strong>);</li>
+            <li>sanacije mjesečnog finansijskog deficita od <strong>cca 20.000,00 KM/mj</strong> i opstanka ustanove.</li>
+          </ol>
+
+          <div class="article-hdr">Član 2. (Brojno stanje učenika, kontagija ispisa i finansijska slika)</div>
+          <p>(1) <strong>Učenici (82 → 79 nakon 3 potvrđena ispisa):</strong> I (11), II (10→9: <em>Theo Hiebsch</em> odlazi), III (12), IV (9), V (7), VI (15→13: <em>Dalija Jašarević</em> i <em>Amina Bianchi</em> odlaze), VII (3), VIII (7), IX (8). IDSS Preschool broji 19 djece.</p>
+          <p>(2) <strong>Mapa rizika lančanih ispisa:</strong></p>
+          <ul>
+            <li><em>Theo Hiebsch (II)</em> odlazi → mlađa sestra <strong>Ella Hiebsche</strong> u Preschoolu;</li>
+            <li><em>Dalija Jašarević (VI)</em> odlazi → mlađa sestra <strong>Dženana Jašarević</strong> u II razredu;</li>
+            <li><em>Amina Bianchi (VI)</em> odlazi → mlađi brat <strong>Mak Julian Bianchi</strong> u III razredu;</li>
+            <li><strong>Novi akutni rizik (18.12.2026.): Edi Žunić (II)</strong> – prijava roditelja (<em>Majda Žunić</em>) za etiketiranje djeteta od razrednice <em>Selme Mujanović</em>, nepokretanje prilagođenog programa uprkos vidljivim znacima disleksije/disgrafije, te vikanje <em>Amine I.B.</em> i <em>Nejle D.H.</em> na učenike;</li>
+            <li><strong>Djeca zaposlenika (ključni interni pokazatelj stabilnosti):</strong> <em>Natali (II) i Naomi (VI) Krajina</em> (<em>Victoria Krajina</em>); <em>Kenan Katkić (VI)</em> (<em>Edisa Katkić</em>); <em>Amar i Ena Kacila (IX)</em> (<em>Lamia Kacila</em>); <em>Ammar (I) i Merjem (V) Žutić</em> (<em>Majda Žutić</em>).</li>
+          </ul>
+          <p>(3) <strong>Finansijski bilans rada (11/2026):</strong></p>
+          <ul>
+            <li>Redovna platna lista OŠ: <strong>57.750,59 KM/mj</strong> (od čega <strong>13.973,38 KM/mj</strong> za 7 nenastavnih i stručnih osoba izvan rasporeda časova);</li>
+            <li>Ugovori o djelu sa zakonskim doprinosima (~+33% na neto): <em>Feđa</em> (475 neto / ~635 bruto), <em>Irma</em> (837 neto / ~1.115 bruto), <em>Haris</em> (1.440 neto / ~1.920 bruto), <em>Maja Ljubović</em> (1.200 neto / ~1.600 bruto) + vanjski saradnici (<em>Alena, Melisa T., Šemsija</em>) = <strong>cca 6.500–7.500 KM/mj</strong>;</li>
+            <li>Ukupan mjesečni trošak rada OŠ: <strong>cca 64.500–65.250 KM/mj</strong>; trenutni mjesečni deficit: <strong>cca 20.000,00 KM/mj</strong>.</li>
+          </ul>
+          <p>(4) <strong>Školski kalendar:</strong> Zimski raspust 18.12.2026. – 11.01.2027. · Kraj 1. polugodišta 28.02.2027. · Početak 2. polugodišta 01.03.2027.</p>
+
+          <div class="article-hdr">Član 3. (Korelaciona dijagnoza: Zašto je škola sa 96 učenika funkcionisala bolje bez psihologa i vanjskog savjetnika)</div>
+          <p>(1) Operativno-finansijsko stanje, terenski nalazi (ispisi učenika, izostanak IPP-a i prevencije) i analiza rada stručne službe (uključujući mjesečne izvještaje za oktobar i novembar 2026. koji dodatno potkrepljuju potrebu za promjenom) pokazuju:</p>
+          <ul>
+            <li>Na tri paralelne stručne funkcije (<strong>Adnana Agić – pedagog: 2.790,72 KM</strong>, <strong>Medina Karaga – psiholog: 2.889,50 KM</strong>, <strong>Maja Ljubović – vanjski savjetnik: ~1.600 KM bruto</strong>) škola troši <strong>~7.280 KM mjesečno (~87.360 KM godišnje)</strong>, a došlo je do difuzije odgovornosti i odsustva pravovremene prevencije na terenu.</li>
+            <li>Sva četiri izvještaja za oktobar i novembar bilježe <strong>0 rizika</strong> za nastavu i odliv učenika.</li>
+            <li><strong>Psiholog (Medina Karaga, 2.889,50 KM):</strong> u novembru je posjetila samo <strong>3 časa</strong>, imala individualno savjetovanje sa svega <strong>4 različita učenika</strong>, u II razredu (gdje su nastali ispis <em>Thea Hiebsha</em>, etiketiranje <em>Edija Žunića</em> i vikanje) zaključila da su <em>„klime pozitivne i nastavnici rade u punom kapacitetu“</em>, upisala 20h podrške nastavnicima uz svega 3 posjete i 3 konsultacije, u oktobru radila dijelom bez saglasnosti roditelja, a u dva mjeseca prijavila 50h vlastitog pedagoškog obrazovanja i superviziju (pad direktorske ocjene u novembru na 3/5).</li>
+            <li><strong>Pedagog (Adnana Agić, 2.790,72 KM):</strong> operativno nosi ključne poslove (EMIS, MOOKS, upisi, QMS, odjeljenska vijeća, 9 posjeta u novembru, detekcija Melise, Feđe, Neire i pokretanje IPP-a u III razredu), ali u izvještajima koristi uopćene ocjene („Ostalo uredno“, „N.K. solidno“), nije evidentirala planiranu posjetu <em>Selmi Mujanović</em> (17.11.) i predložila je <em>Irmu Backes</em> za I razred.</li>
+            <li><strong>Vanjski savjetnik (Maja Ljubović, ~1.600 KM bruto):</strong> osim dokumentacije za Melisu Babić, nije spriječila propuste u II razredu niti podigla kvalitet kod početnika.</li>
+          </ul>
+          <p>(2) <strong>Pravni režim prestanka angažmana (Opcija A i Opcija B):</strong></p>
+          <ul>
+            <li><strong>Opcija A (Brzi put):</strong> Za ugovore o djelu – neobnavljanje za naredni mjesec; za ugovore na određeno (traju do augusta–novembra 2027.) – pisani <strong>sporazumni raskid</strong> s rokom 7 dana; za ugovor na neodređeno (<em>Melisa Babić</em>, od 01.07.2025.) – sporazumni raskid bez zakonske otpremnine (staž kraći od 2 godine).</li>
+            <li><strong>Opcija B (Zaštitni put pri odbijanju sporazuma):</strong> Jednostrani <strong>obrazloženi otkaz</strong> (ekonomsko-organizacione promjene ili povreda radne obaveze uz prethodno pisano upozorenje) s obaveznim otkaznim rokom od <strong>14 dana</strong> prema članu 105. Zakona o radu FBiH.</li>
+          </ul>
+
+          <div class="sec-head">II. KADROVSKE I NASTAVNE MJERE (SVAKA AKTIVNOST: OPCIJA A i OPCIJA B)</div>
+
+          <div class="article-hdr">Član 4. (Mjere po pojedinačnim nastavnim pozicijama – usklađene s novim rasporedom od 11.01.2027.)</div>
+          <p>U svim varijantama svaki razred zadržava tačno <strong>35 časova sedmično</strong> i nijedan sat <em>Dodatne nastave (Nacharbeit)</em> se ne ukida.</p>
+
+          <p><strong>1. Feđa Mastilović</strong> <em>(5h Fizika 7–9 · Ugovor o djelu: 475 KM neto / ~635 KM bruto)</em> — <strong>PREKID ANGAŽMANA</strong></p>
+          <ul>
+            <li><strong>Opcija A:</strong> Ne obnavljati ugovor za januar. Svih 5h preuzima <strong>Haris Hamzić</strong> (18h → 23h, već saglasan) uz doplatu <strong>350 KM neto (~465 KM bruto)</strong>. <em>(Ušteda: +170 KM/mj).</em></li>
+            <li><strong>Opcija B:</strong> Ako inspekcija KS ospori formalni profil Harisove diplome, objavljuje se oglas za posao profesora fizike kao zakonsko pokriće pred inspekcijom, dok Haris drži časove do 28.02. da djeca ne gube nastavu, a od 01.03. se angažuje profesor/apsolvent fizike iz druge škole na 5h ugovor o djelu do 450 KM neto (~600 KM bruto).</li>
+          </ul>
+
+          <p><strong>2. Melisa Babić</strong> <em>(18h · Neodređeno od 01.07.2025.: 2.835,72 KM/mj)</em> — <strong>PREKID ANGAŽMANA</strong></p>
+          <ul>
+            <li><strong>Opcija A:</strong> 18.–21.12. ponuditi sporazumni raskid s 31.12.2026. (0 KM otpremnine). Redovne i <em>Nacharbeit</em> sate preuzimaju interno: <strong>Amina I.B.</strong> (+5h → 23h), <strong>Semra Isanović</strong> (+3h), <strong>Nejla D.H.</strong> (+1h), <strong>Nejla Mušanović</strong> (+3h → 10h) i <strong>Tamara Mayer</strong> (+2h). <em>(Neto ušteda nakon internih doplata: +1.335 do +1.635 KM/mj).</em></li>
+            <li><strong>Opcija B:</strong> Ako odbije sporazum, pisano upozorenje 18.12. na osnovu postojećeg dosjea nadzora pa otkaz na 14 dana; ako interne nastavnice ne mogu preuzeti dodatne sate, zapošljavanje nove učiteljice 1–4 na određeno za 2.200–2.400 KM bruto. <em>(Ušteda: +435 do +635 KM/mj).</em></li>
+          </ul>
+
+          <p><strong>3. Aras Samardžija</strong> <em>(9h Muzičko 1–9 · Određeno do 02.11.2027.: 1.359,03 KM/mj)</em> — <strong>OTKAZ ODMAH (VERZIJA A)</strong></p>
+          <ul>
+            <li><strong>Opcija A:</strong> Sporazumni raskid (7 dana) ili otkaz (14 dana) odmah. Nastava 100% interno bez novog zapošljavanja: <strong>Semra Isanović</strong> (Muzičko 1 i 4 → 23h), <strong>Nejla D.H.</strong> (Muzičko 2 i 3 → 23h), <strong>Tamara Mayer</strong> (Muzičko 5–9 → 20h). <em>(Neto ušteda nakon doplate: cca +960 KM/mj).</em></li>
+            <li><strong>Opcija B:</strong> Semra i Nejla D.H. preuzimaju 1–4. r., a za 5–9. r. (5h) angažuje se vanjski saradnik na ugovor o djelu za cca 650 KM bruto. <em>(Ušteda: +400 do +550 KM/mj).</em></li>
+          </ul>
+
+          <p><strong>4. Amina Ibrahimović Bojić (23h) i Nejla Dugopoljac Hamzagić (23h)</strong> — <strong>HITNA KOREKCIJA ZBOG PRIJAVE OD 18.12.2026.</strong></p>
+          <ul>
+            <li><strong>Opcija A:</strong> Prije dodjele novih sati i bilo kakve doplate (21.12.), direktor obavlja oštar 1-na-1 razgovor s obje nastavnice povodom prijave roditelja <em>Edija Žunića</em> da se deru na učenike: jasno pravilo nulte tolerancije na vikanje, obavezna provedba IPP-a za Edija i nenajavljene posjete direktora u januaru.</li>
+            <li><strong>Opcija B:</strong> Ukoliko bilo koja nastavi vikati ili ne može iznijeti 23h bez stresa, dio dodatnih sati (<em>Nacharbeit 1</em> / <em>Muzičko 2–3</em>) vraća se na 18–20h i prebacuje vanjskom saradniku ili drugim nastavnicima.</li>
+          </ul>
+
+          <p><strong>5. Irma Backes</strong> <em>(5h Nacharbeit 5 + Afternoon program · Ugovor o djelu: 837 KM neto / ~1.115 KM bruto)</em> — <strong>OSTAJE U SVIM VERZIJAMA</strong></p>
+          <ul>
+            <li><strong>Opcija A:</strong> Zadržava 5h <em>Nacharbeit 5</em> (PON 7., UTO 6–7., PET 6–7.) i samostalno vodi <em>Afternoon program</em> (15 učenika) pon/uto/sri/pet, uz strogu pisanu obavezu primjerenog obraćanja učenicima.</li>
+            <li><strong>Opcija B:</strong> Ukoliko dođe do opravdane pritužbe roditelja ili potrebe za rotacijom, Afternoon program preuzimaju stalne učiteljice nižih razreda uz preraspodjelu 5h <em>Nacharbeit 5</em> na postojeći kadar.</li>
+          </ul>
+
+          <p><strong>6. Nejla Mušanović</strong> <em>(84h: 2.266,37 KM/mj)</em> — <strong>10h NACHARBEIT + ČETVRTAK BORAVAK</strong></p>
+          <ul>
+            <li><strong>Opcija A:</strong> Preuzima svih <strong>10 termina <em>Nacharbeit</em>-a</strong> u 1–4. r. (PON–PET 6. i 7. čas: 3h I, 2h II, 2h III, 3h IV) i obavezno vodi <em>Afternoon program</em> <strong>četvrtkom</strong> kad Irma nije u školi.</li>
+            <li><strong>Opcija B:</strong> Od 01.03. korigovati ugovor na punu normu (24h) ili uskladiti platu na ~1.500–1.700 KM bruto. <em>(Ušteda od 01.03.: +566 do +766 KM/mj).</em></li>
+          </ul>
+
+          <p><strong>7. Selma Mujanović</strong> <em>(21h + Razrednica II r. · Određeno do 01.08.2027.: 2.900,35 KM/mj)</em> — <strong>DVOSTRUKA PRIJAVA U II RAZREDU</strong></p>
+          <ul>
+            <li><strong>Opcija A:</strong> 21.12. prima prošireno pisano upozorenje pred otkaz (slučaj <em>Theo Hiebsch</em> + slučaj <em>Edi Žunić</em> – etiketiranje i nepokretanje IPP-a), zabranu samostalnog kažnjavanja i obaveznu izradu/primjenu IPP-a za Edija. Nadzor do 12.02.2027.</li>
+            <li><strong>Opcija B (Ubrzana zamjena – Verzija C):</strong> S obzirom na dvije teške prijave u istom razredu i cijenu od 2.900,35 KM/mj, odmah u januaru raspisati tihi konkurs i zamijeniti je od 01.02./01.03. novim nastavnikom njemačkog 1–2 na <strong>13h</strong> (~1.750 KM bruto), dok 8h <em>Nacharbeit 1–2</em> preuzimaju Nejla M./Šemsija/Nejra. <em>(Ušteda: +800 KM/mj).</em></li>
+          </ul>
+
+          <p><strong>8. Neira Kabaš</strong> <em>(20h B/H/S 5–9 + Razrednica VIII r. od 01.09.2026. · Određeno do 02.11.2027.: 2.759,05 KM/mj)</em> — <strong>15-DNEVNI TEST</strong></p>
+          <ul>
+            <li><strong>Opcija A:</strong> Od 11.01. do 29.01.2027. intenzivni nadzor (3 hospitacije sedmično + 2 posjete direktora). Ako ispuni kriterije upravljanja razredom, ostaje uz mjesečnu kontrolu.</li>
+            <li><strong>Opcija B:</strong> Ako do 01.02. nema pomaka → otkaz (14 dana) i zamjena novim nastavnikom B/H/S 5–9 iz tihog konkursa (15.01.) od 15.02./01.03.</li>
+          </ul>
+
+          <p><strong>9. Hena Mušanović</strong> <em>(22h + Razrednica VI r. · Određeno do 08.10.2027.: 2.739,52 KM/mj)</em> — <strong>RADNI NALOG</strong></p>
+          <ul>
+            <li><strong>Opcija A:</strong> Ostaje razrednica VI razreda (13 učenika) uz pisani radni nalog punog prisustva u školi (posebno utorkom kada nastavu završava u 09:50!) i mjesečno izvještavanje roditelja.</li>
+            <li><strong>Opcija B:</strong> Ako do 28.02. ne poštuje nalog, od 01.03.2027. razredništvo VI razreda kao prelazno rješenje preuzima jedan od predmetnih nastavnika s manjim fondom (<strong>Vedad Trbonja, Dina Gusinac ili Tamara Mayer</strong>), a Henini sati se preraspodjeljuju; od naredne školske <strong>2027/2028. godine</strong> razredništvo trajno preuzima <strong>Victoria Krajina</strong>, koja ove godine izvodi 9. razred i bit će slobodna za novo razredništvo.</li>
+          </ul>
+
+          <p><strong>10. Sunita Kaikčija</strong> <em>(8h Geografija 6–9, 168h: 2.224,81 KM/mj)</em> — <strong>RADNI NALOG / OTKAZ U VERZIJI B</strong></p>
+          <ul>
+            <li><strong>Opcija A:</strong> U Verziji A pismeno je zadužiti za puno 8-satno radno vrijeme (dežure/boravak); u Verziji B (od 01.02.) otkaz zbog pune plate na 8h nastave, a Geografiju preuzima <strong>Dina Gusinac</strong> (6h → 14h uz rotaciju 2h Historije 8 s Alenom i Neirom) za +650 KM bruto doplate. <em>(Ušteda: +1.575 KM/mj).</em></li>
+            <li><strong>Opcija B:</strong> Otkaz Suniti + angažman vanjskog geografičara na 8h ugovor o djelu (~900 KM bruto) bez pomjeranja rasporeda. <em>(Ušteda: +1.325 KM/mj).</em></li>
+          </ul>
+
+          <p><strong>11. Nejra Ljubunčić</strong> <em>(18h Engleski 1–4 · Određeno do 01.09.2027.: 2.749,57 KM/mj)</em> — <strong>30-DNEVNI PLAN</strong></p>
+          <ul>
+            <li><strong>Opcija A:</strong> 30-dnevni korektivni nadzor (11.01.–12.02.) s nenajavljenim posjetama časovima.</li>
+            <li><strong>Opcija B:</strong> Ako rad ostane površan → otkaz 15.02. i zamjena od 01.03. za ~2.200 KM bruto (uz privremenu ispomoć <em>Victorije Krajine</em> u 4. r.). <em>(Ušteda: +550 KM/mj).</em></li>
+          </ul>
+
+          <div class="sec-head">III. REFORMA STRUČNE SLUŽBE, UPRAVE I TEHNIČKOG OSOBLJA</div>
+
+          <div class="article-hdr">Član 5. (Strateška konsolidacija upravljačke linije „Direktor → Pedagog → Nastavnici“)</div>
+          <p><em>Napomena: Odluka o konsolidaciji stručne službe ne donosi se samo na osnovu mjesečnih izvještaja za oktobar i novembar 2026.; ti izvještaji samo dodatno potkrepljuju operativno-finansijsku potrebu za povratkom na model koji je uspješno funkcionisao sa 96 učenika.</em></p>
+
+          <p><strong>1. Vanjski savjetnik za nastavu (<em>Maja Ljubović</em>, 1.200 KM neto / ~1.600 KM bruto):</strong></p>
+          <ul>
+            <li><strong>Opcija A (Preporučena):</strong> Ne obnavljati ugovor o djelu od 01.01.2027. (obavijestiti 21.12.). Njen osnovni cilj (dokumentacija za Melisu Babić) je završen. <em>(Ušteda odmah: +1.600 KM/mj).</em></li>
+            <li><strong>Opcija B:</strong> Zadržati je samo za januar 2027. isključivo radi 15-dnevnog bodovanja Neire Kabaš i stabilizacije II razreda, pa raskinuti 31.01.2027.</li>
+          </ul>
+
+          <p><strong>2. Psiholog (<em>Medina Karaga</em>, 2.889,50 KM/mj) i Pedagog (<em>Adnana Agić</em>, 2.790,72 KM/mj):</strong></p>
+          <ul>
+            <li>U ponedjeljak 21.12. ujutro obje dostavljaju u roku od <strong>48 sati (do 23.12.)</strong> pisano očitovanje na konkretna pitanja (zašto je za II razred napisano da je klima pozitivna dok se dešavaju ispis, etiketiranje i vikanje; zašto <em>Edi Žunić</em> nema IPP dok učenik III razreda ima; zašto posjeta Selmi od 17.11. nije evidentirana; zašto je predložena Irma Backes za I razred).</li>
+            <li><strong>Opcija A (Povratak na efikasni model – zadržati SAMO 1 stručnu poziciju):</strong> Provjeriti vrstu ugovora <em>Medine Karage</em> i zakonski minimum za 9 odjeljenja po Pedagoškim standardima KS (SN KS 10/24). Zadržati pedagoga <strong>Adnanu Agić</strong> (koja nosi EMIS, MOOKS, QMS, upise i 3x više posjeta časovima), a poziciju psihologa ukinuti kroz organizacionu racionalizaciju od 01.01./01.02.2027. <em>(Ušteda: +2.890 KM/mj; zajedno s Majom Ljubović = +4.490 KM/mj).</em></li>
+            <li><strong>Opcija B (Posljednji 30-dnevni ultimatum):</strong> Ako obje imaju ugovor na neodređeno, 21.12. uručiti pisani nalog s rokom do 29.01.2027. (izrada IPP-a za Edija Žunića, smirivanje II razreda, min. 10 hospitacija sedmično s realnim nalazima po imenu nastavnika). Ako rezultati izostanu → otkaz psihologu 01.02.2027.</li>
+          </ul>
+
+          <p><strong>3. Tehničko osoblje i mala odjeljenja:</strong></p>
+          <ul>
+            <li><strong>Čišćenje:</strong> <em>Opcija A:</em> Odmah otkazati parcijalne angažmane <em>Maje Bajraktarević</em> (1.119,43 KM) i <em>Nizame Memija</em> (367,04 KM); stalna spremačica <em>Đenana Čizmo</em> pokriva OŠ uz ispomoć IMH <em>(+1.486,47 KM/mj)</em>. <em>Opcija B:</em> Otkazati samo <em>Maju B.</em>, privremeno zadržati <em>Nizamu M.</em> <em>(+1.119,43 KM/mj)</em>.</li>
+            <li><strong>Domar (<em>Benjamin Halimić</em> 2.132,64 KM) i Sekretarijat (<em>Selma Čaušević</em> 2.718,63 KM):</strong> Oboje već rade za obje ustanove (IMH i IDSS) i njihov trošak u cijelosti ostaje na IDSS-u.</li>
+            <li><strong>Spajanje VII (3 učenika) + VIII (7 učenika):</strong> <em>Opcija A:</em> Od 11.01. spojiti VII+VIII na Likovnom/Muzičkom po uzoru na Sport 7/8. <em>Opcija B:</em> Zadržati odvojeno ako se do 01.03. upišu min. 3 učenika u VII razred.</li>
+          </ul>
+
+          <div class="sec-head">IV. FINANSIJSKA MATRICA PO VERZIJAMA (A, B, C) I ZATVARANJE DEFICITA OD 20.000 KM/MJ</div>
+
+          <div class="article-hdr">Član 6. (Uporedni mjesečni finansijski efekat)</div>
+          <div class="table-scroll">
+            <table class="idss-grid">
+              <thead>
+                <tr><th>Stavka uštede / reorganizacije</th><th>Verzija A (KM/mj)</th><th>Verzija B (KM/mj)</th><th>Verzija C (KM/mj)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1. Nastavni kadar</strong> <em>(neto nakon internih doplata)</em></td><td class="td-center"><strong>+2.400 – 2.800</strong></td><td class="td-center"><strong>+3.750 – 4.350</strong></td><td class="td-center"><strong>+4.700 – 5.500</strong></td></tr>
+                <tr><td><strong>2. Vanjski savjetnik <em>Maja Ljubović</em></strong> (od 01.01. / 31.01.)</td><td class="td-center">+1.600</td><td class="td-center">+1.600</td><td class="td-center">+1.600</td></tr>
+                <tr><td><strong>3. Ukidanje pozicije psihologa <em>Medina Karaga</em></strong> (od 01.02.)</td><td class="td-center">+2.890</td><td class="td-center">+2.890</td><td class="td-center">+2.890</td></tr>
+                <tr><td><strong>4. Čišćenje</strong> (Maja B. + Nizama M. – odmah)</td><td class="td-center">+1.486</td><td class="td-center">+1.486</td><td class="td-center">+1.486</td></tr>
+                <tr><td><strong>5. Domar i sekretarijat</strong> <em>(Benjamin H. + Selma Č. – ostaje na IDSS)</em></td><td class="td-center">0</td><td class="td-center">0</td><td class="td-center">0</td></tr>
+                <tr><td><strong>UKUPNA UŠTEDA NA RASHODIMA</strong></td><td class="td-center"><strong>8.376 – 8.776 KM</strong></td><td class="td-center"><strong>9.726 – 10.326 KM</strong></td><td class="td-center"><strong>10.676 – 11.476 KM</strong></td></tr>
+                <tr><td><strong>Preostali deficit do 20.000,00 KM/mj</strong></td><td class="td-center"><strong>11.224 – 11.624 KM</strong></td><td class="td-center"><strong>9.674 – 10.274 KM</strong></td><td class="td-center"><strong>8.524 – 9.324 KM</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="article-hdr">Član 7. (Zatvaranje preostalog deficita od 8.524 – 11.624 KM/mj)</div>
+          <ul>
+            <li><strong>Opcija A (Sanacija iz vlastitih resursa – preporučena):</strong>
+              <ol>
+                <li><strong>Solidarna korekcija bruto plata (-10%)</strong> na plate &gt; 2.000 KM bruto (01.02.–31.07.2027., bez diranja onih koji preuzimaju dodatne sate), uz automatsko ukidanje na 95 učenika: <strong>+3.500 – 3.900 KM/mj</strong>.</li>
+                <li><strong>Zaustavljanje ispisa (<em>Ella, Dženana, Mak Julian, Edi Žunić</em>):</strong> sačuvano <strong>~3.300 KM/mj</strong> postojećeg prihoda.</li>
+                <li><strong>Upisni cilj 2027/28.:</strong> min. 14 od 19 djece iz Preschoola u I razred + 8–10 novih učenika u poluprazne razrede (V, VII, VIII) = <strong>+8.500 – 10.000 KM/mj</strong> novog prihoda uz nula novih nastavnika + odvojeno tarifiranje produženog boravka od 01.09.2027.</li>
+              </ol>
+            </li>
+            <li><strong>Opcija B (Bez korekcije plata):</strong> Osnivač / IMH kratkoročno pokriva preostali minus do 01.09.2027. beskamatnom pozajmicom, uz zamrzavanje zapošljavanja i obaveznih min. 95 učenika do 01.09.2027.</li>
+          </ul>
+
+          <div class="sec-head">V. INTEGRISANI KOMUNIKACIONI PROTOKOL</div>
+
+          <div class="article-hdr">Član 8. (Pravila komunikacije po ciljnim grupama – svaka Opcija A i Opcija B)</div>
+          <ol>
+            <li><strong>Uprava i Školski odbor:</strong> <em>Opcija A:</em> Sjednica ŠO 18.12. usvaja Plan; direktor svakog petka do 15:00h šalje izvještaj (otkazi/aneksi, hospitacije, 4 rizične porodice, cash-flow). <em>Opcija B:</em> Vanredna sjednica svakih 15 dana u slučaju novog ispisa ili radnog spora.</li>
+            <li><strong>Računovodstvo, finansije i sekretarijat:</strong> <em>Opcija A:</em> Do 21.12. pisana dispozicija za obustave (<em>Feđa, Maja Lj., Maja B., Nizama M., Melisa</em> bez otpremnine, <em>Aras</em>, te <em>Sunita</em> i <em>Medina</em> po odluci) i doplate (<em>Haris</em> +350 KM neto; <em>Amina, Semra, Nejla D.H., Tamara, Nejla M.</em> pod uslovom prestanka vikanja), dok obračun domara i sekretarijata ostaje na IDSS. <em>Opcija B:</em> Rezervisanje jednog otkaznog roka i angažman advokata za radno pravo u slučaju osporavanja.</li>
+            <li><strong>Pedagog i Psiholog (21.–23.12.):</strong> <em>Opcija A:</em> Poziv 21.12. ujutro s ultimatumom od 48h za pisano očitovanje na nalaze iz novembra; pedagogu se uvode obavezni sedmični izvještaji bez uopćenih fraza („Ostalo uredno“) i direktna izrada IPP-a za <em>Edija Žunića</em>. <em>Opcija B:</em> Ako psiholog odbije saradnju ili očitovanje potvrdi neefikasnost, odmah uručiti otkaznu proceduru.</li>
+            <li><strong>Nastavnici (18.–23.12. i 08.01.):</strong>
+              <ul>
+                <li><em>Odlazeći (Feđa, Melisa, Aras, te Sunita/Medina po odluci):</em> Opcija A: 1-na-1 razgovor direktora i sekretara uz ponudu sporazumnog raskida (7 dana). Opcija B: Obrazloženi otkaz (14 dana) uz dva svjedoka/preporučenu poštu.</li>
+                <li><em>Preuzimaju sate (Haris, Amina, Semra, Nejla D.H., Tamara, Nejla M., Irma):</em> Opcija A: Pojedinačni razgovori; s Aminom i Nejlom D.H. strogi uslov prestanka vikanja i rad na IPP-u za Edija; s Irmom i Nejlom M. podjela boravka (Irma pon/uto/sri/pet, Nejla četvrtak). Opcija B: Ako neko odbije dodatne sate, aktivacija vanjske zamjene bez odlaganja.</li>
+                <li><em>Pod nadzorom (Selma, Neira, Hena, Nejra):</em> Opcija A: Uručenje pisanih upozorenja/radnih naloga i 15/30-dnevnih planova. Opcija B: Službena zabilješka dva svjedoka ako odbiju potpis.</li>
+              </ul>
+            </li>
+            <li><strong>Roditelji (slučaj Edi Žunić + 3 porodice u riziku):</strong>
+              <ul>
+                <li><em>Porodica Žunić (do 22.12.):</em> Opcija A: Direktor i pedagog pozivaju majku (<em>Majdu Žunić</em>), izvinjavaju se za etiketiranje i vikanje, potvrđuju nultu toleranciju prema nastavnicama i odmah pokreću stručnu opservaciju i izradu <strong>IPP-a za Edija</strong> koji starta 11.01.2027. Opcija B: Ako majka dostavi eksterni nalaz logopeda/defektologa tokom raspusta, odmah se ugrađuje u IPP pred Nastavničkim vijećem 08.01.</li>
+                <li><em>Porodice Hiebsch, Jašarević, Bianchi (18.–23.12.):</em> Opcija A: Lični razgovor direktora i pedagoga za zaštitu <em>Elle</em> (Preschool), <em>Dženane</em> (II) i <em>Maka</em> (III). Opcija B: Personalizirano pismo s direktnim kontaktom pedagoga/direktora.</li>
+                <li><em>Opće pismo (08.01.) i roditeljski II razreda (12.01.):</em> Opcija A: Profesionalno pismo o jačanju STEM nastave (Haris), kontinuitetu učiteljica i mjesečnim konsultacijama (bez finansija i imena otpuštenih); zajednički sastanak II razreda 12.01. Opcija B: Ako procure glasine o otkazima, kratko saopćenje da je škola pojačala fond časova kod stalnih nastavnika radi većeg kvaliteta.</li>
+              </ul>
+            </li>
+            <li><strong>Učenici (11.01.2027.):</strong> <em>Opcija A:</em> Razrednici i pedagog na času odjeljenske zajednice predstavljaju raspored kao redovno unapređenje bez komentarisanja odlazaka, uz jasno pravilo da niko ne smije vikati na učenike niti ih udaljavati s časa. <em>Opcija B:</em> Uvođenje sedmične 15-minutne radionice „Krug povjerenja“ u II i VI razredu.</li>
+          </ol>
+
+          <div class="sec-head">VI. HODNOGRAM IZVRŠENJA, ROKOVI I ISHODI</div>
+
+          <div class="article-hdr">Član 9. (Plan po datumima)</div>
+          <div class="table-scroll">
+            <table class="idss-grid">
+              <thead>
+                <tr><th style="width:16%">Datum / Rok</th><th style="width:32%">Aktivnost (Opcija A)</th><th style="width:28%">Rezervni potez (Opcija B)</th><th style="width:12%">Nosilac</th><th style="width:12%">Mjerljiv ishod</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="td-center"><strong>18.–21.12.2026.</strong></td><td>Usvajanje Plana; prekid Feđi, Maji Lj., Maji B., Nizami M.; sporazum/upozorenje Melisi, Arasu, Selmi.</td><td>Jednostrani otkaz 14 dana ako odbiju sporazum; vanjski Muzičko 5–9 ako treba.</td><td>ŠO, Direktor, Sekretar</td><td>Odluke potpisane i uručene.</td></tr>
+                <tr><td class="td-center"><strong>21.–23.12.2026.</strong></td><td>48h očitovanje Adnane i Medine; razgovori s Aminom i Nejlom D.H. (vikanje!); razgovor s Majdom Žunić (IPP Edi); pozivi Hiebsch, Jašarević, Bianchi.</td><td>Ako Medina potvrdi neefikasnost → pokretanje otkaza/ukidanja psihologa od 01.01./01.02.</td><td>Direktor, Pedagog</td><td>IPP pokrenut; 0 novih ispisa braće/sestara.</td></tr>
+                <tr><td class="td-center"><strong>24.–30.12.2026.</strong></td><td>Finalizacija novog rasporeda (35h svi razredi, Neira Kabaš VIII r.); objava oglasa za fiziku kao zakonsko pokriće pred inspekcijom ako treba.</td><td>Priprema rezervnih kandidata za B/H/S, Engleski i Njemački.</td><td>Direktor, Pedagog</td><td>Gotov raspored bez kolizija za 11.01.</td></tr>
+                <tr><td class="td-center"><strong>08.01.2027.</strong></td><td>Nastavničko vijeće; usvajanje IPP-a za Edija; opće pismo roditeljima; radni nalog Heni.</td><td>Službena dostava e-mailom uz svjedoke pri odbijanju prijema.</td><td>Direktor, Pedagog</td><td>Kolektiv i roditelji informisani.</td></tr>
+                <tr><td class="td-center"><strong>11.–15.01.2027.</strong></td><td>Start nastave po novom rasporedu; roditeljski II razreda (12.01.); početak testa Neire (15d) i Nejre (30d); tihi oglas (15.01.).</td><td>Hitna interna zamjena ako bilo koji čas bude sporan prvog dana.</td><td>Kolektiv, Direktor, Pedagog</td><td>100% realizovanih časova; prvi sedmični izvještaj 15.01.</td></tr>
+                <tr><td class="td-center"><strong>29.01.–01.02.2027.</strong></td><td>Odluka za Neiru, eventualno otkaz psihologu/Suniti (Verzija B), solidarna mjera (-10% &gt; 2.000 KM).</td><td>Zamjena Neire iz tihog konkursa; pozajmica osnivača ako se ne diraju plate.</td><td>ŠO, Direktor, Finansije</td><td>Deficit smanjen za min. 8.376–10.326 KM/mj.</td></tr>
+                <tr><td class="td-center"><strong>12.–28.02.2027.</strong></td><td>Odluka za Selmu i Nejru; prelazak u Verziju C od 01.03. ako problemi u II r. traju.</td><td>Prelazno razredništvo VI r. (Vedad Trbonja / Dina Gusinac / Tamara Mayer) do kraja godine ako Hena ne poštuje nalog, a od 2027/28. Victoria Krajina.</td><td>ŠO, Direktor</td><td>Stabilna i održiva škola od 01.03.2027.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sec-head">VII. ZAVRŠNE ODREDBE</div>
+          <div class="article-hdr">Član 10. (Stupanje na snagu)</div>
+          <p>(1) Ovaj Krizni plan stupa na snagu danom donošenja i obavezujući je za sve organe i zaposlenike IDSS-a.</p>
+
+          <div class="sig-row">
+            <div class="sig-box">Broj: ______________________<br>Sarajevo, 18.12.2026. godine</div>
+            <div class="sig-box">PREDSJEDNIK ŠKOLSKOG ODBORA PU IDSS</div>
+          </div>
+          <div class="doc-footer" data-footer></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: RASPORED – PO NASTAVNICIMA (20 NASTAVNIKA · 315 ČASOVA)
+      ================================================================ -->
+      <section class="tab-panel" id="tab-tt-teachers">
+        <div class="doc-page">
+          <div class="doc-header">
+            <div>
+              <div class="idss-brand-lockup" data-logo></div>
+              <div class="doc-meta-line">Broj: ______________________<br>Sarajevo, 18.12.2026.</div>
+            </div>
+            <div class="doc-conf-stamp">POVJERLJIVO – POSLOVNA TAJNA</div>
+          </div>
+          <div class="doc-title">Usklađeni raspored časova – Po nastavnicima</div>
+          <div class="doc-subtitle">Varijanta A · 20 nastavnika · 315 časova sedmično · Primjena od 11.01.2027.</div>
+
+          <div class="filter-bar">
+            <label for="teacherFilter"><strong>Pretraga nastavnika:</strong></label>
+            <input type="text" id="teacherFilter" placeholder="Unesite ime nastavnika (npr. Haris, Amina, Neira...)" />
+          </div>
+          <div id="teachersGridContainer"></div>
+          <div class="doc-footer" data-footer></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: RASPORED – PO RAZREDIMA (9 RAZREDA · 35 ČASOVA)
+      ================================================================ -->
+      <section class="tab-panel" id="tab-tt-classes">
+        <div class="doc-page">
+          <div class="doc-header">
+            <div>
+              <div class="idss-brand-lockup" data-logo></div>
+              <div class="doc-meta-line">Broj: ______________________<br>Sarajevo, 18.12.2026.</div>
+            </div>
+            <div class="doc-conf-stamp">POVJERLJIVO – POSLOVNA TAJNA</div>
+          </div>
+          <div class="doc-title">Usklađeni raspored časova – Po razredima</div>
+          <div class="doc-subtitle">Varijanta A · Svih 9 razreda po 35 časova sedmično · Primjena od 11.01.2027.</div>
+
+          <div class="alert-box">
+            <strong>Napomene za primjenu:</strong> (1) <em>Popodnevni program (15:15–17:00)</em> pon/uto/sri/pet vodi <strong>Irma Backes</strong>, a četvrtkom <strong>Nejla Mušanović</strong>. (2) Pratiti: Hena utorkom završava u 09:50 (obaveza ostanka po radnom nalogu), Haris petkom ima 7 časova, Likovno 1 ponedjeljkom (4.–5. čas) prelazi preko ručka.
+          </div>
+          <div class="filter-bar">
+            <label for="classFilter"><strong>Prikaži razred:</strong></label>
+            <select id="classFilter">
+              <option value="all">Svi razredi (1–9)</option>
+              <option value="1">1. RAZRED</option><option value="2">2. RAZRED</option><option value="3">3. RAZRED</option>
+              <option value="4">4. RAZRED</option><option value="5">5. RAZRED</option><option value="6">6. RAZRED</option>
+              <option value="7">7. RAZRED</option><option value="8">8. RAZRED</option><option value="9">9. RAZRED</option>
+            </select>
+          </div>
+          <div id="classesGridContainer"></div>
+          <div class="doc-footer" data-footer></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 4: IZVJEŠTAJI PEDAGOGA (NOVEMBAR + OKTOBAR 2026. U CIJELOSTI)
+      ================================================================ -->
+      <section class="tab-panel" id="tab-rep-pedagog">
+        <!-- NOVEMBAR 2026 -->
+        <div class="doc-page">
+          <div class="doc-header">
+            <div>
+              <div class="idss-brand-lockup" data-logo></div>
+              <div class="doc-meta-line">Broj: ______________<br>Sarajevo, 18.12.2026.</div>
+            </div>
+            <div class="doc-conf-stamp">POVJERLJIVO – POSLOVNA TAJNA</div>
+          </div>
+          <div class="doc-title">Mjesečni izvještaj pedagoga</div>
+          <div class="doc-subtitle">za period: Novembar 2026.</div>
+
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">PRIMALAC</td><td>Direktor škole</td></tr>
+            <tr><td class="kv-label">PEDAGOG</td><td>Adnana Agić</td></tr>
+            <tr><td class="kv-label">KONTAKT</td><td>pedagog@idss.ba · +38762997155</td></tr>
+            <tr><td class="kv-label">STANJE IZVJEŠTAJA</td><td>Odobren</td></tr>
+            <tr><td class="kv-label">PODNESENO</td><td>04.12.2026. u 16:05 · podnošenje br. 1 · u roku</td></tr>
+          </table></div>
+
+          <div class="sub-head">Pokazatelji</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">RADIONICE I OBUKE ZAVEDENE U ZAPIS QP 05</td><td>3 od 3 održanih</td></tr>
+            <tr><td class="kv-label">KREATIVNI ČASOVI (QP 09)</td><td>planirano 8, održano 6, posjećeno i evidentirano 6</td></tr>
+            <tr><td class="kv-label">POSJETE ČASOVIMA</td><td>realizirano 9 od 9 (100%)</td></tr>
+            <tr><td class="kv-label">INDIVIDUALNI RAZGOVORI SA UČENICIMA</td><td>12</td></tr>
+            <tr><td class="kv-label">RIZICI</td><td>aktivnih 0, riješeno 0, prenesenih 0, rok mjere probijen 0</td></tr>
+          </table></div>
+
+          <div class="sec-head">1. Rad sa učenicima</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">INDIVIDUALNI RAZGOVORI SA UČENICIMA</td><td>12</td></tr>
+            <tr><td class="kv-label">BROJ RAZLIČITIH UČENIKA</td><td>7</td></tr>
+            <tr><td class="kv-label">GRUPNE I RAZREDNE AKTIVNOSTI</td><td>5</td></tr>
+            <tr><td class="kv-label">DAROVITI UČENICI U RADU</td><td>0</td></tr>
+            <tr><td class="kv-label">TEME RADA SA UČENICIMA</td><td>Ponašanje, Emocionalna podrška, Inkluzivna podrška, Vršnjačko nasilje i sigurnost, Adaptacija novih učenika</td></tr>
+            <tr><td class="kv-label">SAŽETAK RADA SA UČENICIMA</td><td>Realizovano je 12 individualnih susreta sa 7 učenika. Rad s učenicima 6. razreda bio je usmjeren na prevenciju vršnjačkog nasilja i pružanje inkluzivne podrške, s učenicima 9. razreda na unapređenje ponašanja, s učenikom 1. razreda na adaptaciju na školsko okruženje, dok je učenici 5. razreda pružena emocionalna podrška.</td></tr>
+          </table></div>
+
+          <div class="sec-head">2. Saradnja sa nastavnicima</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">PLANIRANE POSJETE ČASOVIMA</td><td>9</td></tr>
+            <tr><td class="kv-label">REALIZIRANE POSJETE ČASOVIMA</td><td>9</td></tr>
+            <tr><td class="kv-label">RAZREDI U KOJIMA SU POSJEĆENI ČASOVI</td><td>II, III, IV, VI, VIII, IX</td></tr>
+            <tr><td class="kv-label">NALAZI POSJETA ČASOVIMA</td><td><strong>Nalazi – učenici:</strong><br>VI razred: Uočeni izazovi u oblasti discipline i međusobnog uvažavanja, posebno tokom aktivnosti na času francuskog jezika.<br>IX razred: Pojedini učenici pokazuju nezainteresovanost i nedovoljnu odgovornost prema radu.<br><br><strong>Nalazi – nastavnici:</strong><br>F. M. (Fizika): Potrebno je prethodno provjeriti funkcionalnost eksperimenata i materijala prije njihove primjene na času.<br>N. K. (Bosanski jezik): Čas solidno realizovan; nastavnica pokazuje spremnost za rad, uz potrebu za dodatnim iskustvom i proširivanjem metodičkih ideja.<br><br>Ostalo uredno.</td></tr>
+            <tr><td class="kv-label">KONSULTACIJE SA NASTAVNICIMA</td><td>15</td></tr>
+            <tr><td class="kv-label">SATI MENTORSTVA I STRUČNE POMOĆI</td><td>20</td></tr>
+            <tr><td class="kv-label">SJEDNICE VIJEĆA</td><td>4</td></tr>
+            <tr><td class="kv-label">KOORDINACIJA SA NASTAVNICIMA I STRUČNIM ORGANIMA</td><td>Ostvarena saradnja i razmjena zapažanja s nastavnicima nakon posjeta časovima, uz davanje preporuka za unapređenje odgojno-obrazovnog rada.</td></tr>
+          </table></div>
+
+          <div class="sec-head">3. Saradnja sa roditeljima</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">INDIVIDUALNI RAZGOVORI SA RODITELJIMA</td><td>9</td></tr>
+            <tr><td class="kv-label">RODITELJSKI SASTANCI</td><td>2</td></tr>
+            <tr><td class="kv-label">PISANA KOMUNIKACIJA SA RODITELJIMA</td><td>10</td></tr>
+            <tr><td class="kv-label">SAŽETAK SARADNJE SA RODITELJIMA</td><td>Održani roditeljski sastanci u IV i VI razredu, na kojima su razmotrena pitanja kvaliteta nastave, postignuća učenika, discipline i udžbenika. Održan individualni roditeljski sastanak za izazove u ponašanju učenika I razreda. Dogovoreni konkretni koraci za unapređenje rada, uz planirano ponovno održavanje sastanka u IV razredu u decembru. S ostalim roditeljima održavana redovna komunikacija i saradnja.</td></tr>
+          </table></div>
+
+          <div class="sec-head">4. Radionice i obuke</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">1. Kako rješavamo sukobe? (17.11.2026.)</td><td>učenici · 45 min · održano · 7 učesnika · QP 05: Da<br>Radionica održana 17.11.2026. u V razredu. Radionica uspješna, ostvarila postavljene ciljeve. Učenici aktivno učestvovali u diskusiji, pokazali razumijevanje emocija i različitih perspektiva, a kroz rad u paru uspješno primijenili predstavljene koraka rješavanja sukoba. Aktivnosti su doprinijele razvijanju empatije, samokontrole i konstruktivne komunikacije.</td></tr>
+            <tr><td class="kv-label">2. Kako rješavamo sukobe? (20.11.2026.)</td><td>učenici · 45 min · održano · 12 učesnika · QP 05: Da<br>Radionica održana 20.11.2026. u III razredu. Radionica uspješna, ostvarila postavljene ciljeve. Učenici aktivno učestvovali u diskusiji, pokazali razumijevanje emocija i različitih perspektiva, a kroz rad u paru uspješno primijenili predstavljene koraka rješavanja sukoba. Aktivnosti su doprinijele razvijanju empatije, samokontrole i konstruktivne komunikacije.</td></tr>
+            <tr><td class="kv-label">3. Kako rješavamo sukobe? (16.11.2026.)</td><td>učenici · 45 min · održano · 9 učesnika · QP 05: Da<br>Radionica održana 16.11.2026. u IV razredu. Radionica uspješna, ostvarila postavljene ciljeve. Učenici aktivno učestvovali u diskusiji, pokazali razumijevanje emocija i različitih perspektiva, a kroz rad u paru uspješno primijenili predstavljene koraka rješavanja sukoba. Aktivnosti su doprinijele razvijanju empatije, samokontrole i konstruktivne komunikacije.</td></tr>
+          </table></div>
+
+          <div class="sec-head">5. Stručno usavršavanje</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">1. 05.11.2026. (mentorski rad · 1h)</td><td>Postupanje u izazovnim situacijama i rješavanje konfliktnih situacija</td></tr>
+            <tr><td class="kv-label">2. 09.11.2026. (mentorski rad · 1h)</td><td>Planiranje i realizacija kreativnih i istraživačkih aktivnosti</td></tr>
+            <tr><td class="kv-label">3. 18.11.2026. (mentorski rad · 1h)</td><td>Profesionalni razvoj i unapređenje kompetencija</td></tr>
+            <tr><td class="kv-label">4. 30.11.2026. (mentorski rad · 1h)</td><td>Metode i oblici rada u odgojno-obrazovnom procesu</td></tr>
+          </table></div>
+
+          <div class="sec-head">6. Rizici &amp; 7. QMS (QP 05, QP 09) i administracija</div>
+          <p><em>Nema evidentiranih rizika.</em></p>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">KREATIVNI ČASOVI (QP 09)</td><td>Planirani (QP 09.PO-01): 8 · Održani: 6 · Posjećeni i evidentirani (QP 09.PC-02): 6</td></tr>
+            <tr><td class="kv-label">OBRAZLOŽENJE ODSTUPANJA</td><td>Planirani kreativni čas iz fizike je prolongiran zbog nedovoljne pripremljenosti nastavnika. Na likovnoj kulturi realizovana je jedna posjeta, s obzirom na sličnost obrađivanih nastavnih tema.</td></tr>
+            <tr><td class="kv-label">STANJE DNEVNIKA / MOOKS</td><td>Uredno · Komunikacija s MOOKS-om u vezi s kontaktiranjem Burima radi rješavanja EMIS-a, te blagovremeno obavještavanje o nemogućnosti prisustva IRPO radionici.</td></tr>
+          </table></div>
+
+          <div class="sec-head">8. Zaključak i plan &amp; 9–10. Preporuke i Odluka direktora</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">KLJUČNA POSTIGNUĆA</td><td>Uspješno vođenje odjeljenja i rješavanje učeničkih izazova. Intervencije u slučaju izazovnog ponašanja učenika N.K. (I razred) uz saradnju s psihologom i roditeljima. Realizacija posjeta časovima i praćenje kvaliteta nastave. Unapređenje saradnje i komunikacije s roditeljima i nastavnicima.</td></tr>
+            <tr><td class="kv-label">PLAN ZA SLJEDEĆI MJESEC</td><td>7.12. u 16:00 h – Sastanak s predstavnikom roditelja VI razreda. 10.12. – Realizacija Winter Celebrationa. 11.12. – Sastanak s porodicom Melzer i realizacija radionice u odjeljenju, uz prisustvo mentorice za pripravnički staž. Tokom mjeseca – Kontinuirane pripreme za Winter Celebration. Posjete časovima – Neira Kabaš, Sunita Kaikčija i Hena Mušanović. Druga sedmica decembra – Finalizacija i provjera EMIS-a. Kontinuirano praćenje rada odjeljenja, podrška učenicima i saradnja s roditeljima i nastavnicima. Praćenje realizacije dogovorenih mjera nakon roditeljskih sastanaka i posjeta časovima.</td></tr>
+            <tr><td class="kv-label">PREPORUKE / ODLUKA DIREKTORA</td><td>Nema preporuka u ovom izvještaju. · <strong>Izvještaj je odobren · 4 od 5</strong></td></tr>
+          </table></div>
+          <div class="sig-row"><div class="sig-box">Pedagog<br>Adnana Agić</div><div class="sig-box">Direktor škole</div></div>
+          <div class="doc-footer" data-footer></div>
+        </div>
+
+        <!-- OKTOBAR 2026 -->
+        <div class="doc-page">
+          <div class="doc-header">
+            <div>
+              <div class="idss-brand-lockup" data-logo></div>
+              <div class="doc-meta-line">Broj: ______________<br>Sarajevo, 18.12.2026.</div>
+            </div>
+            <div class="doc-conf-stamp">POVJERLJIVO – POSLOVNA TAJNA</div>
+          </div>
+          <div class="doc-title">Mjesečni izvještaj pedagoga</div>
+          <div class="doc-subtitle">za period: Oktobar 2026.</div>
+
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">PRIMALAC / PEDAGOG / KONTAKT</td><td>Direktor škole · Adnana Agić · pedagog@idss.ba · +38762997155</td></tr>
+            <tr><td class="kv-label">STANJE / PODNESENO</td><td>Odobren · 04.11.2026. u 12:14 · podnošenje br. 1 · u roku</td></tr>
+            <tr><td class="kv-label">POKAZATELJI</td><td>QP 05: 1 od 3 · QP 09: 0, 0, 0 · Posjete: 5 od 3 (166.7%) · Individualni razgovori: 11 · Rizici: 0</td></tr>
+          </table></div>
+
+          <div class="sec-head">1. Rad sa učenicima</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">STATISTIKA / TEME</td><td>11 razgovora (7 različitih učenika), 5 grupnih aktivnosti, 0 darovitih · Teme: Adaptacija novih učenika, Ponašanje, Vršnjačko nasilje i sigurnost, Socijalna integracija</td></tr>
+            <tr><td class="kv-label">SAŽETAK</td><td>Tokom mjeseca realizovano je 11 individualnih razgovora sa 7 različitih učenika, kao i 5 grupnih i razrednih aktivnosti. Individualni razgovori su bili usmjereni na praćenje i unapređenje ponašanja učenika, pružanje podrške u procesu socijalne integracije i adaptacije novih učenika, te razgovore o vršnjačkom nasilju i njegovom prepoznavanju, te sigurnosti u školskom okruženju. Pažnja je posvećena i razvijanju primjerenih oblika ponašanja i stvaranju pozitivne razredne klime. Učenici su podsticani na međusobno uvažavanje, saradnju, odgovornost i konstruktivno rješavanje konfliktnih situacija.</td></tr>
+          </table></div>
+
+          <div class="sec-head">2. Saradnja sa nastavnicima &amp; 3. Saradnja sa roditeljima</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">POSJETE (3 plan. / 5 real. · I, III, VI)</td><td>- <strong>Melisa Babić – 2 časa, I razred:</strong> Posjete realizovane zbog poteškoća u održavanju discipline i organizaciji nastavnog procesa. Uočena potreba za dodatnom podrškom nastavnici u uspostavljanju jasnih pravila, dosljednosti i upravljanju ponašanjem cijelog odjeljenja.<br>- <strong>Semra Isanović – 1 čas, III razred:</strong> Praćenje učenika Armina Ahmića, s fokusom na pažnju, koncentraciju i načine reagovanja u konfliktnim situacijama.<br>- <strong>Hena Mušanović – 1 čas, VI razred:</strong> Praćenje discipline, poštivanja pravila i rješavanja konflikata. Nastavnica je adekvatno odgovorila na izazove u odjeljenju.<br>- <strong>Amina Ibrahimović – 1 čas, III razred:</strong> Praćenje napretka učenika Armina Ahmića na času Bosanskog jezika. Uočene su teškoće u pisanju i održavanju pažnje, zbog čega je dogovoren interni individualni plan rada s psihologom.</td></tr>
+            <tr><td class="kv-label">OBRAZLOŽENJE PREKORAČENJA</td><td>Došlo je do prekoračenja planiranog broja posjeta časovima zbog pojave neplaniranih odgojno-obrazovnih izazova tokom mjeseca, koji su zahtijevali pravovremenu stručnu reakciju i neposredan uvid u rad nastavnika i funkcionisanje učenika. Posjete su realizovane u skladu s ukazanim potrebama, s ciljem pružanja podrške nastavnicima, praćenja učenika i pronalaženja odgovarajućih načina za prevazilaženje uočenih poteškoća.</td></tr>
+            <tr><td class="kv-label">KONSULTACIJE / MENTORSTVO / VIJEĆA</td><td>15 konsultacija · 25 sati mentorstva i stručne pomoći · 2 sjednice vijeća · Ostvarena je kontinuirana saradnja s nastavnicima i stručnim organima škole kroz razmjenu informacija o napretku, ponašanju i poteškoćama učenika.</td></tr>
+            <tr><td class="kv-label">SARADNJA SA RODITELJIMA</td><td>8 individualnih razgovora · 0 sastanaka · 11 pisanih komunikacija · Tokom mjeseca ostvarena je saradnja s roditeljima kroz 8 individualnih razgovora i 11 pisanih komunikacija. Razgovori su se odnosili na praćenje i podršku procesu prilagodbe djece u predškolskoj grupi i prvom razredu, kao i prilagodbu nove učenice u osmom razredu. Održan je i individualni roditeljski sastanak s majkom učenika osmog razreda. Kontinuirana komunikacija ostvarivana putem e-maila i Vibera.</td></tr>
+          </table></div>
+
+          <div class="sec-head">4–8. Radionice, Usavršavanje, Rizici, QMS i Plan</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">RADIONICE I OBUKE</td><td>1. <em>Pedagog i psiholog u školi - kako kreirati saradnju?</em> (nastavnici · 29.10. · 90 min · 8 učesnika · QP 05: Da)<br>2. <em>Dan mentalnog zdravlja</em> (učenici · 09.10. · 90 min · 25 učesnika · QP 05: Ne)<br>3. <em>Dan mentalnog zdravlja</em> (učenici · 12.10. · 45 min · 35 učesnika · QP 05: Ne)</td></tr>
+            <tr><td class="kv-label">STRUČNO USAVRŠAVANJE / QMS</td><td>1. <em>Rad sa mentoricom - opservacija radionica psihologa u Prvoj bošnjačkoj gimnaziji</em> (2h · 12.10.) · Rizici: Nema · QP 09: 0, 0, 0 · Dnevnik: Uredno · MOOKS: Nije ostvarena direktna komunikacija.</td></tr>
+            <tr><td class="kv-label">KLJUČNA POSTIGNUĆA</td><td>Realizovane edukativne radionice povodom Dana mentalnog zdravlja za učenike različitih uzrasta. Ostvarena stručna podrška nastavnicima kroz posjete časovima i savjetodavni rad. Prepoznate potrebe učenika za dodatnom podrškom i dogovorene konkretne mjere individualnog rada. Unaprijeđena saradnja s roditeljima i nastavnicima. Iskazano zadovoljstvo roditelja napretkom djece. Održana tri odjeljenska vijeća.</td></tr>
+            <tr><td class="kv-label">PLAN ZA SLJEDEĆI MJESEC</td><td>1. 16.11. radionica „Kako rješavamo sukobe“ (III–V). 2. Posjete upis: 04.11. i 05.11. u 14:00h. 3. Planirano 8 kreativnih časova: Feđa Mastilović (18.11. VIII r. II čas; 23.11. IX r. II čas), Neira Kabaš (26.11. VIII r. III čas), Tamara Mayer (16.11. IV r. V čas; 26.11. III r. VI čas), Vedad Trbonja (17.11. IX r. I čas), Sunita Kaikčija (19.11. IX r. IV čas), Selma Mujanović (17.11. II r. III čas). 4. Online sastanak Melzer (13.11.). 5. Individualni rad: Armin Ahmić, Natan Karić. 6. Ostalo: Wintercelebration, organizacija posjeta Maje Ljubović i zamjena časova.</td></tr>
+          </table></div>
+
+          <div class="sec-head">9. Preporuke direktoru &amp; 10. Odluka direktora</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">1. ČASOVI NACHARBEIT - MELISA BABIĆ</td><td><strong>Obrazloženje:</strong> Molim da u slučaju nemogućnosti adekvatne organizacije časova Melise Babić za vrijeme Nacharbeit-a u I razredu, razmotrimo opciju izmjene sa Irmom Backes, a ostavit ćemo prostora do 30.11.2026.<br><strong>Odluka direktora:</strong> Odobreno — Mišljenja sam da ste izazove detektovali ispravno. Slučaj zaslužuje dodatno razmatranje prije rotacije i uvođenja Irme u rad sa učenicima 1. razreda. Moramo biti svjesni rizika i posljedica takve odluke. Molim razmotriti i druga rješenja.</td></tr>
+            <tr><td class="kv-label">ODLUKA DIREKTORA</td><td>Izvještaj je odobren · <strong>4 od 5</strong> · Napomena: Budući izvještaji moraju biti konkretniji. Manje unosa više informacija. Odmah uskladiti aktivnosti obuke u skladu s ISO 9001:2015.</td></tr>
+          </table></div>
+          <div class="sig-row"><div class="sig-box">Pedagog<br>Adnana Agić</div><div class="sig-box">Direktor škole</div></div>
+          <div class="doc-footer" data-footer></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 5: IZVJEŠTAJI PSIHOLOGA (NOVEMBAR + OKTOBAR 2026. U CIJELOSTI)
+      ================================================================ -->
+      <section class="tab-panel" id="tab-rep-psiholog">
+        <!-- NOVEMBAR 2026 -->
+        <div class="doc-page">
+          <div class="doc-header">
+            <div>
+              <div class="idss-brand-lockup" data-logo></div>
+              <div class="doc-meta-line">Broj: ______________<br>Sarajevo, 18.12.2026.</div>
+            </div>
+            <div class="doc-conf-stamp">POVJERLJIVO – POSLOVNA TAJNA</div>
+          </div>
+          <div class="doc-title">Mjesečni izvještaj psihologa</div>
+          <div class="doc-subtitle">za period: Novembar 2026.</div>
+
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">PRIMALAC / PSIHOLOG / KONTAKT</td><td>Direktor škole · Medina Karaga · psiholog@idss.ba · +38761074551</td></tr>
+            <tr><td class="kv-label">STANJE / PODNESENO</td><td>Odobren · 04.12.2026. u 15:41 · podnošenje br. 1 · u roku</td></tr>
+            <tr><td class="kv-label">POKAZATELJI</td><td>QP 05: 3 od 3 · Povjerljivost: Da; saglasnosti: Da, za sve · Opservacije: 3 od 3 (100%) · Savjetovanja: 9 · Rizici: aktivnih 1, riješeno 0, prenesenih 0</td></tr>
+          </table></div>
+
+          <div class="sec-head">1. Rad sa učenicima</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">STATISTIKA / TEME</td><td>9 savjetovanja · 4 različita učenika · 4 grupne aktivnosti · 2 procjene · 1 krizna intervencija · Teme: Učenje i motivacija, Emocionalne teškoće, Ponašanje i samoregulacija, Vršnjački odnosi i nasilje</td></tr>
+            <tr><td class="kv-label">SAŽETAK</td><td>Teme koje se ponavljaju: učenički sukobi i nedoumice, do kojih često dolazi zbog grešaka u komunikaciji; emocionalne teškoće - anksioznost u vezi ocjenjivanja, nastave. Pokrenuta aktivnost prikupljanja paketića za Zavod Mjedenica, uvodni razgovor o tome kakav je to oblik škole i za koju populaciju na časovima likovne kulture.</td></tr>
+            <tr><td class="kv-label">OPIS KRIZNIH INTERVENCIJA</td><td>Situacija s učenikom N.K. od ponedjeljka 30.11.2026. opisana u službenoj zabilješci. Osiguran je nadzor za učenika, pozvani su roditelji kako bi ga preuzeli, dok je sutradan održan sastanak s roditeljkom.</td></tr>
+          </table></div>
+
+          <div class="sec-head">2. Saradnja sa nastavnicima &amp; 3. Saradnja sa roditeljima</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">OPSERVACIJE (3/3 · 2., 9., 5.)</td><td>Klime unutar razreda su pozitivne, aktivno se radilo na pripremama za testove, a pred kraj mjeseca za WC. Primijećeni su neki odnosi među učenicima koji su podložni konfliktima. Nastavnici rade u punom kapacitetu.</td></tr>
+            <tr><td class="kv-label">KONSULTACIJE / PODRŠKA / SJEDNICE</td><td>3 konsultacije · 20 sati stručne podrške nastavnicima · 1 sjednica · Emocionalne teškoće učenika, kako ih podržati, kako prilagoditi rad, na koji način savjetovati roditelje, kako se suočiti sa izazovnim situacijama i kako reagovati.</td></tr>
+            <tr><td class="kv-label">SARADNJA SA RODITELJIMA</td><td>15 savjetodavnih razgovora · 5 sastanaka/predavanja · 0 vanjskih službi · Jedan dio saradnje odnosio se na adaptaciju prvačića, postavljanje jasnih roditeljskih granica, važnost saradnje škole i porodice za dobrobit djeteta, modifikaciju stila roditeljstva, poticanje samostalnosti i odnos roditelj-dijete.</td></tr>
+          </table></div>
+
+          <div class="sec-head">4–5. Radionice i Usavršavanje</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">1. "Mitovi o mentalnom zdravlju" (26.11.)</td><td>8. razred · 45 min · 6 učesnika · QP 05: Da · Razvijena diskusija o traženju psihološke podrške i životnim vrijednostima.</td></tr>
+            <tr><td class="kv-label">2. "Mitovi o mentalnom zdravlju" (09.11.)</td><td>4. razred · 45 min · 10 učesnika · QP 05: Da · Učenici imaju otvorene i inkluzivne stavove prema MZ.</td></tr>
+            <tr><td class="kv-label">3. "Mitovi o mentalnom zdravlju" (17.11.)</td><td>6. razred · 45 min · 16 učesnika · QP 05: Da · Detektovano nekoliko stereotipa premda učenici imaju otvoren stav prema MZ.</td></tr>
+            <tr><td class="kv-label">USAVRŠAVANJE I SUPERVIZIJA</td><td>1. Pedagoško obrazovanje (ostalo · 30h · 06.11.2026.)<br>2. Konsultacije s mentoricom (supervizija · 3h · 18.11.2026.)</td></tr>
+          </table></div>
+
+          <div class="sec-head">6. Rizici (RSK-2026-001) &amp; 7–10. QMS, Plan i Odluka direktora</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">RSK-2026-001 (Srednji · Otvoreno)</td><td><strong>Psihološki / Emocionalni:</strong> Učenik 1. razreda N.K. pokazuje izazove prilikom samoregulacije, kontrole ljutnje te nedozvoljenih ponašanja (bacanja stvari, udaranja djece).<br><strong>Korektivna mjera:</strong> Održan roditeljski sastanak, izgradnja kvalitetnijeg odnosa majka-dijete, pozivanje roditelja odmah prilikom sljedećeg izljeva ljutnje, svakodnevno kratko izvještavanje od razrednice, dijete 2 sedmice uključeno u individualno psihološko savjetovanje. <strong>Rok mjere:</strong> 21.12.2026.</td></tr>
+            <tr><td class="kv-label">QMS / POSTIGNUĆA / PLAN</td><td>Povjerljivost: Da · Saglasnosti: Da, za sve · Stanje: Uredno · Saradnja vanjskim službama: Nije postojala potreba.<br><strong>Plan:</strong> Roditeljski sastanak s E.K.; koordinacija predškolske grupe; nastavak individualnog rada (N.K.); podrška prilikom WC; paketići za Zavod Mjedenica.</td></tr>
+            <tr><td class="kv-label">PREPORUKE / ODLUKA DIREKTORA</td><td>Nema preporuka u ovom izvještaju. · <strong>Izvještaj je odobren · 3 od 5</strong></td></tr>
+          </table></div>
+          <div class="sig-row"><div class="sig-box">Psiholog<br>Medina Karaga</div><div class="sig-box">Direktor škole</div></div>
+          <div class="doc-footer" data-footer></div>
+        </div>
+
+        <!-- OKTOBAR 2026 -->
+        <div class="doc-page">
+          <div class="doc-header">
+            <div>
+              <div class="idss-brand-lockup" data-logo></div>
+              <div class="doc-meta-line">Broj: ______________<br>Sarajevo, 18.12.2026.</div>
+            </div>
+            <div class="doc-conf-stamp">POVJERLJIVO – POSLOVNA TAJNA</div>
+          </div>
+          <div class="doc-title">Mjesečni izvještaj psihologa</div>
+          <div class="doc-subtitle">za period: Oktobar 2026.</div>
+
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">PRIMALAC / PSIHOLOG / KONTAKT</td><td>Direktor škole · Medina Karaga · psiholog@idss.ba · +38761074551</td></tr>
+            <tr><td class="kv-label">STANJE / PODNESENO</td><td>Odobren · 04.11.2026. u 15:47 · podnošenje br. 2 · u roku</td></tr>
+            <tr><td class="kv-label">POKAZATELJI</td><td>QP 05: 1 od 4 · Povjerljivost: Da; saglasnosti: Djelimično · Opservacije: 2 od 3 (66.7%) · Savjetovanja: 10 · Rizici: 0</td></tr>
+          </table></div>
+
+          <div class="sec-head">1. Rad sa učenicima &amp; 2–3. Saradnja sa nastavnicima i roditeljima</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">STATISTIKA / SAŽETAK</td><td>10 savjetovanja (7 učenika), 8 grupnih aktivnosti, 3 procjene, 4 krizne intervencije. Teme: regulacija emocija, ljutnja, konflikti i medijacija, poštivanje pravila, porodični konflikti, odnos s ocem, strah od ljekara. Krizne intervencije: izlazak s časa bez dozvole, odbijanje saradnje, ometanje discipline.</td></tr>
+            <tr><td class="kv-label">OPSERVACIJE (2/3 · 6 dva puta, 9.)</td><td>Nastavnici se zalažu primjenjivati savremene metode i dovoditi gradivo u vezu sa životom (Svjetski dan štednje). Dinamika radna, premda nastavnici navode da je prisustvo opservera uticalo na to. Konsultacije: 20 · Sati podrške: 11 · Sjednice: 2.</td></tr>
+            <tr><td class="kv-label">SARADNJA SA RODITELJIMA</td><td>4 savjetodavna razgovora · 6 sastanaka/predavanja · 0 vanjskih službi · Razgovarano o emocionalnom stanju djece, pažnji, kretanju, koncentraciji i odnosima u porodici.</td></tr>
+          </table></div>
+
+          <div class="sec-head">4–10. Radionice, Usavršavanje, Rizici, QMS, Plan i Odluka</div>
+          <div class="table-scroll"><table class="idss-kv">
+            <tr><td class="kv-label">RADIONICE (4)</td><td>1. <em>Pedagog i psiholog u školi</em> (nastavnici · 29.10. · 90m · 8 uč. · QP 05: Da)<br>2. <em>Kako funkcioniše naš mozak?</em> (12 uč. · 06.10. · QP 05: Ne)<br>3. <em>Dan mentalnog zdravlja</em> (25 uč. · 09.10. · QP 05: Ne)<br>4. <em>Dan mentalnog zdravlja</em> (34 uč. · 12.10. · QP 05: Ne)</td></tr>
+            <tr><td class="kv-label">USAVRŠAVANJE / QMS</td><td>1. <em>Pedagoško obrazovanje</em> (20h · 16.10.) · 2. <em>Strategije za dobru atmosferu u učionici</em> (2h · 26.10.) · Rizici: Nema · Saglasnosti: Djelimično (za hitne intervencije i medijacije nije pribavljena saglasnost jer su standardni dio procedure).</td></tr>
+            <tr><td class="kv-label">ZAKLJUČAK I PLAN</td><td>Ostvaren kontakt sa zadovoljavajućim brojem roditelja, follow up na upite, pozitivan odnos s djecom (9., 3. razred). Plan: nastaviti individualni rad, radionice „Mitovi o mentalnom zdravlju“ i „Anksioznost u školskim klupama“, započeti rad sa dva učenika.</td></tr>
+            <tr><td class="kv-label">PREPORUKE / ODLUKA DIREKTORA</td><td>Nema preporuka u ovom izvještaju. · <strong>Izvještaj je odobren · 4 od 5</strong> · Napomena: Izvještaj treba biti detaljniji s manje unosa a više konkretnih informacija. Odmah uskladiti aktivnosti radionica sa zahtjevima ISO 9001:2015 Procedura QP 05 Obuka.</td></tr>
+          </table></div>
+          <div class="sig-row"><div class="sig-box">Psiholog<br>Medina Karaga</div><div class="sig-box">Direktor škole</div></div>
+          <div class="doc-footer" data-footer></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+<script>
+  // ── 1. PIN PROTECTION (PIN: 181226) ──
+  const VALID_PIN = '181226';
+  const pinInput = document.getElementById('pinInput');
+  const pinError = document.getElementById('pinError');
+  const unlockBtn = document.getElementById('unlockBtn');
+
+  function tryUnlock() {
+    if (pinInput.value.trim() === VALID_PIN) {
+      document.body.classList.remove('locked');
+      document.body.classList.add('unlocked');
+      pinError.textContent = '';
+      pinInput.value = '';
+    } else {
+      pinError.textContent = 'Pogrešan PIN. Pristup odbijen.';
+      pinInput.value = '';
+      pinInput.focus();
+    }
+  }
+
+  function lockDocument() {
+    document.body.classList.remove('unlocked');
+    document.body.classList.add('locked');
+    pinInput.value = '';
+    pinError.textContent = '';
+  }
+
+  unlockBtn.addEventListener('click', tryUnlock);
+  pinInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') tryUnlock();
+  });
+
+  // ── 2. INJECT OFFICIAL IDSS LOGO SVG & FOOTER ──
+  const LOGO_SVG = `
+    <svg width="42" height="42" viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg" aria-label="IDSS logo">
+      <circle cx="5" cy="5" r="4" fill="#1E293B"/><circle cx="15" cy="5" r="4" fill="#08ABE6"/><circle cx="25" cy="5" r="4" fill="#F47914"/><circle cx="35" cy="5" r="4" fill="#E11D48"/>
+      <circle cx="5" cy="15" r="4" fill="#035EA1"/><circle cx="15" cy="15" r="4" fill="#FBD90D"/><circle cx="25" cy="15" r="4" fill="#10B981"/><circle cx="35" cy="15" r="4" fill="#08ABE6"/>
+      <circle cx="5" cy="25" r="4" fill="#F47914"/><circle cx="15" cy="25" r="4" fill="#035EA1"/><circle cx="25" cy="25" r="4" fill="#0B2A4A"/><circle cx="35" cy="25" r="4" fill="#FBD90D"/>
+      <circle cx="5" cy="35" r="4" fill="#08ABE6"/><circle cx="15" cy="35" r="4" fill="#10B981"/><circle cx="25" cy="35" r="4" fill="#F47914"/><circle cx="35" cy="35" r="4" fill="#035EA1"/>
+    </svg>
+    <div class="idss-wordmark">Internationale<br>Deutsche Schule<br>Sarajevo</div>`;
+
+  const FOOTER_HTML = `
+    <div>
+      <strong>POVJERLJIVO – POSLOVNA TAJNA</strong> &nbsp;|&nbsp; Privatna ustanova „INTERNATIONALE DEUTSCHE SCHULE SARAJEVO“ – Međunarodna Njemačka Škola Sarajevo<br>
+      Buka 13 - 71 000 Sarajevo - Bosna i Hercegovina &nbsp;|&nbsp; tel +387 33 560 520 · mob +387 60 345 1275 &nbsp;|&nbsp; info@idss.ba | www.idss.ba<br>
+      SPARKASSE BANK d.d., Sarajevo – 199 499 002 180 9884 &nbsp;|&nbsp; IBAN: BA39 199 499 002 180 9884 &nbsp;|&nbsp; SWIFT (BIC): ABSBBA22 &nbsp;|&nbsp; ID: 4202220420007
+    </div>
+    <div class="hallo-badge">HALLO<br>WIR<br>SIND<br>IDSS</div>`;
+
+  document.querySelectorAll('[data-logo]').forEach(el => { el.innerHTML = LOGO_SVG; });
+  document.querySelectorAll('[data-footer]').forEach(el => { el.innerHTML = FOOTER_HTML; });
+
+  // ── 3. TIMETABLE DATA (20 NASTAVNIKA · 9 RAZREDA · VICTORIA KRAJINA) ──
+  const TIMES = ['1. 08:00–08:45','2. 09:05–09:50','3. 09:55–10:40','4. 10:45–11:30','5. 12:15–13:00','6. 13:05–13:50','7. 13:55–14:40'];
+  const DAYS = ['Mo','Di','Mi','Do','Fr'];
+
+  const TEACHERS = [
+    { name:'Alena Batistuti', hours:6, g:{ Mo:['','','','Biologie 7','Biologie 6','Biologie 9',''], Di:['','','Biologie 7','Biologie 8','Biologie 9','',''], Mi:['','','','','','',''], Do:['','','','','','',''], Fr:['','','','','','',''] } },
+    { name:'Amina Ibrahimović Bojić', hours:23, g:{ Mo:['','','B/H/S 2','B/H/S 4','','Sachkunde 1',''], Di:['B/H/S 1','B/H/S 3','B/H/S 4','B/H/S 2','Sachkunde 1','',''], Mi:['B/H/S 1','','B/H/S 4','B/H/S 3','Umweltkunde 1','',''], Do:['B/H/S 2','B/H/S 1','Umweltkunde 2','B/H/S 3','','','Umweltkunde 1'], Fr:['B/H/S 3','B/H/S 2','B/H/S 4','B/H/S 1','Umweltkunde 2','','Nacharbeit 1'] } },
+    { name:'Anes Memić', hours:18, g:{ Mo:['','','','','Sport 7/8','Sport 7/8',''], Di:['','','','','Sport 3/4','Sport 3/4',''], Mi:['','','','','Sport 5/6','Sport 5/6',''], Do:['','','','','Sport 1/2','Sport 1/2',''], Fr:['','','','','Sport 9','Sport 9',''] } },
+    { name:'Dina Gusinac', hours:6, g:{ Mo:['','','','','Geschichte 9','Geschichte 6','Geschichte 8'], Di:['','','','','Geschichte 7','Geschichte 9','Geschichte 8'], Mi:['','','','','','',''], Do:['','','','','','',''], Fr:['','','','','','',''] } },
+    { name:'Haris Hamzić', hours:23, g:{ Mo:['Physik 8','Mathematik 5','Mathematik 9','Mathematik 8','','',''], Di:['','Mathematik 8','Mathematik 9','Mathematik 5','','',''], Mi:['','','','Physik 9','Mathematik 9','Mathematik 8','Mathematik 5'], Do:['Physik 9','','Physik 8','','Mathematik 8','Mathematik 5','Grundtechniken 5'], Fr:['Mathematik 9','Mathematik 5','Technik 8','Technik 9','Technik 6','Technik 7','Physik 7'] } },
+    { name:'Hena Mušanović', hours:22, g:{ Mo:['','','','Deutsch 6','Lebenskunde 5','Gesellschaft 5','Ethik 9'], Di:['Naturkunde 5','Deutsch 6','','','','',''], Mi:['Deutsch 6','Ethik 5','','','Sachkunde 4','Nacharbeit 7','Umweltkunde 4'], Do:['Naturkunde 5','Deutsch 6','Sachkunde 4','Ethik 6','Umweltkunde 4','Nacharbeit 6','Nacharbeit 6'], Fr:['','','','Deutsch 6','Ethik 7','Ethik 8','Nacharbeit 6'] } },
+    { name:'Irma Backes', hours:5, g:{ Mo:['','','','','','','Nacharbeit 5'], Di:['','','','','','Nacharbeit 5','Nacharbeit 5'], Mi:['','','','','','',''], Do:['','','','','','',''], Fr:['','','','','','Nacharbeit 5','Nacharbeit 5'] } },
+    { name:'Melisa Tvrtković', hours:4, g:{ Mo:['','','','','','',''], Di:['','','','','','Chemie 8','Chemie 9'], Mi:['','','','','','',''], Do:['','','','Chemie 8','Chemie 9','',''], Fr:['','','','','','',''] } },
+    { name:'Neira Kabaš', hours:20, g:{ Mo:['B/H/S 6','B/H/S 9','B/H/S 8','','','',''], Di:['','','','','B/H/S 5','B/H/S 7','B/H/S 6'], Mi:['','B/H/S 7','B/H/S 6','B/H/S 5','B/H/S 8','','B/H/S 9'], Do:['','B/H/S 5','B/H/S 9','B/H/S 7','B/H/S 6','B/H/S 8',''], Fr:['','','B/H/S 5','B/H/S 7','B/H/S 8','B/H/S 6',''] } },
+    { name:'Nejla Dugopoljac Hamzagić', hours:23, g:{ Mo:['Mathematik 3','Mathematik 4','Mathematik 1','Mathematik 2','Musik 3','',''], Di:['Mathematik 3','Mathematik 2','Mathematik 1','Mathematik 4','','',''], Mi:['Mathematik 2','Mathematik 1','Mathematik 3','Mathematik 4','Musik 2','',''], Do:['Mathematik 4','Mathematik 2','Mathematik 3','Mathematik 1','','',''], Fr:['Mathematik 2','Mathematik 4','Mathematik 1','Mathematik 3','Ethik 1','',''] } },
+    { name:'Nejla Mušanović', hours:10, g:{ Mo:['','','','','','Nacharbeit 3','Nacharbeit 2'], Di:['','','','','','Nacharbeit 1','Nacharbeit 4'], Mi:['','','','','','Nacharbeit 1','Nacharbeit 2'], Do:['','','','','','Nacharbeit 3','Nacharbeit 4'], Fr:['','','','','','Nacharbeit 1','Nacharbeit 4'] } },
+    { name:'Nejra Ljubunčić', hours:18, g:{ Mo:['Englisch 2','Englisch 1','Englisch 4','Englisch 3','','',''], Di:['Englisch 2','Englisch 4','Englisch 3','Englisch 1','','',''], Mi:['Englisch 4','Englisch 3','Englisch 1','Englisch 2','','',''], Do:['Englisch 3','Englisch 4','Englisch 1','','','',''], Fr:['Englisch 4','Englisch 3','Englisch 2','','','',''] } },
+    { name:'Nikolina Todorović', hours:21, g:{ Mo:['Deutsch 5','Deutsch 8','Deutsch 7','Deutsch 9','','',''], Di:['Deutsch 8','Deutsch 9','Deutsch 5','Deutsch 7','','',''], Mi:['Deutsch 5','Deutsch 9','Deutsch 7','Deutsch 8','','','Nacharbeit 7'], Do:['Deutsch 7','Deutsch 8','Deutsch 5','Deutsch 9','','',''], Fr:['Deutsch 5','Deutsch 7','Deutsch 9','Deutsch 8','','',''] } },
+    { name:'Selma Mujanović', hours:21, g:{ Mo:['Deutsch 1','Deutsch 2','','','Sachkunde 2','Nacharbeit 2','Nacharbeit 1'], Di:['','Deutsch 1','Deutsch 2','','Ethik 2','','Nacharbeit 1'], Mi:['','Deutsch 2','Sachkunde 2','Deutsch 1','','Nacharbeit 2','Nacharbeit 1'], Do:['Deutsch 1','','','Deutsch 2','','','Nacharbeit 2'], Fr:['','Deutsch 1','','Deutsch 2','','Nacharbeit 2','Nacharbeit 2'] } },
+    { name:'Semra Isanović', hours:23, g:{ Mo:['Deutsch 4','Deutsch 3','Umweltkunde 3','','Musik 4','Nacharbeit 4','Nacharbeit 3'], Di:['Deutsch 4','','','Deutsch 3','','','Sachkunde 3'], Mi:['Deutsch 3','Deutsch 4','','','','Ethik 4','Ethik 3'], Do:['','Deutsch 3','','Deutsch 4','Umweltkunde 3','','Nacharbeit 3'], Fr:['Musik 1','','Deutsch 3','Deutsch 4','Sachkunde 3','Nacharbeit 3','Nacharbeit 3'] } },
+    { name:'Sunita Kaikčija', hours:8, g:{ Mo:['','','','','','','Erdkunde 7'], Di:['','','','','','Erdkunde 6','Erdkunde 7'], Mi:['','','','','','Erdkunde 9','Erdkunde 6'], Do:['','','','','','Erdkunde 9','Erdkunde 8'], Fr:['','','','','','','Erdkunde 8'] } },
+    { name:'Tamara Mayer', hours:20, g:{ Mo:['','','','Kunst 1','Kunst 1','','Nacharbeit 4'], Di:['','','Kunst 6','Musik 9','Musik 6','Kunst 2','Kunst 2'], Mi:['','','Musik 8','Kunst 7','Kunst 3','Kunst 3','Kunst 8'], Do:['','','','','Kunst 5','Nacharbeit 4','Musik 7'], Fr:['','','','Musik 5','Kunst 4','Kunst 4','Kunst 9'] } },
+    { name:'Vedad Trbonja', hours:8, g:{ Mo:['','','','','','','Französisch 6'], Di:['Französisch 7','','','','','',''], Mi:['Französisch 8','','','','','',''], Do:['','','','','','Französisch 7','Französisch 9'], Fr:['Französisch 8','Französisch 9','Französisch 6','','','',''] } },
+    { name:'Victoria Krajina', hours:21, g:{ Mo:['Englisch 9','Englisch 7','Englisch 5','','','',''], Di:['Englisch 9','Englisch 5','','Englisch 6','Englisch 8','',''], Mi:['Englisch 9','Englisch 8','Englisch 5','Englisch 6','Englisch 7','',''], Do:['Englisch 8','Englisch 9','Englisch 6','Englisch 5','Englisch 7','',''], Fr:['Englisch 6','Englisch 8','Englisch 7','','Englisch 5','',''] } },
+    { name:'Šemsija Kulenović', hours:15, g:{ Mo:['Mathematik 7','Mathematik 6','Informatik 6','Informatik 5','','',''], Di:['Mathematik 6','Mathematik 7','Informatik 8','','','',''], Mi:['Mathematik 7','Mathematik 6','Informatik 9','','','',''], Do:['Mathematik 6','Mathematik 7','Informatik 7','','','',''], Fr:['Mathematik 7','Mathematik 6','','','','',''] } }
+  ];
+
+  const CLASSES = [
+    { id:1, hdr:'1. RAZRED   ·   razrednik: Amina Ibrahimović Bojić   ·   35 časova sedmično', g:{
+      Mo:['Deutsch|Selma','Englisch|Nejra','Mathematik|Nejla','Kunst|Tamara','Kunst|Tamara','Sachkunde|Amina','Nacharbeit|Selma'],
+      Di:['B/H/S|Amina','Deutsch|Selma','Mathematik|Nejla','Englisch|Nejra','Sachkunde|Amina','Nacharbeit|Nejla','Nacharbeit|Selma'],
+      Mi:['B/H/S|Amina','Mathematik|Nejla','Englisch|Nejra','Deutsch|Selma','Umweltkunde|Amina','Nacharbeit|Nejla','Nacharbeit|Selma'],
+      Do:['Deutsch|Selma','B/H/S|Amina','Englisch|Nejra','Mathematik|Nejla','Sport|Anes','Sport|Anes','Umweltkunde|Amina'],
+      Fr:['Musik|Semra','Deutsch|Selma','Mathematik|Nejla','B/H/S|Amina','Ethik|Nejla','Nacharbeit|Nejla','Nacharbeit|Amina'] } },
+    { id:2, hdr:'2. RAZRED   ·   razrednik: Selma Mujanović   ·   35 časova sedmično', g:{
+      Mo:['Englisch|Nejra','Deutsch|Selma','B/H/S|Amina','Mathematik|Nejla','Sachkunde|Selma','Nacharbeit|Selma','Nacharbeit|Nejla'],
+      Di:['Englisch|Nejra','Mathematik|Nejla','Deutsch|Selma','B/H/S|Amina','Ethik|Selma','Kunst|Tamara','Kunst|Tamara'],
+      Mi:['Mathematik|Nejla','Deutsch|Selma','Sachkunde|Selma','Englisch|Nejra','Musik|Nejla','Nacharbeit|Selma','Nacharbeit|Nejla'],
+      Do:['B/H/S|Amina','Mathematik|Nejla','Umweltkunde|Amina','Deutsch|Selma','Sport|Anes','Sport|Anes','Nacharbeit|Selma'],
+      Fr:['Mathematik|Nejla','B/H/S|Amina','Englisch|Nejra','Deutsch|Selma','Umweltkunde|Amina','Nacharbeit|Selma','Nacharbeit|Selma'] } },
+    { id:3, hdr:'3. RAZRED   ·   razrednik: Semra Isanović   ·   35 časova sedmično', g:{
+      Mo:['Mathematik|Nejla','Deutsch|Semra','Umweltkunde|Semra','Englisch|Nejra','Musik|Nejla','Nacharbeit|Nejla','Nacharbeit|Semra'],
+      Di:['Mathematik|Nejla','B/H/S|Amina','Englisch|Nejra','Deutsch|Semra','Sport|Anes','Sport|Anes','Sachkunde|Semra'],
+      Mi:['Deutsch|Semra','Englisch|Nejra','Mathematik|Nejla','B/H/S|Amina','Kunst|Tamara','Kunst|Tamara','Ethik|Semra'],
+      Do:['Englisch|Nejra','Deutsch|Semra','Mathematik|Nejla','B/H/S|Amina','Umweltkunde|Semra','Nacharbeit|Nejla','Nacharbeit|Semra'],
+      Fr:['B/H/S|Amina','Englisch|Nejra','Deutsch|Semra','Mathematik|Nejla','Sachkunde|Semra','Nacharbeit|Semra','Nacharbeit|Semra'] } },
+    { id:4, hdr:'4. RAZRED   ·   razrednik: Nejla Dugopoljac Hamzagić   ·   35 časova sedmično', g:{
+      Mo:['Deutsch|Semra','Mathematik|Nejla','Englisch|Nejra','B/H/S|Amina','Musik|Semra','Nacharbeit|Semra','Nacharbeit|Tamara'],
+      Di:['Deutsch|Semra','Englisch|Nejra','B/H/S|Amina','Mathematik|Nejla','Sport|Anes','Sport|Anes','Nacharbeit|Nejla'],
+      Mi:['Englisch|Nejra','Deutsch|Semra','B/H/S|Amina','Mathematik|Nejla','Sachkunde|Hena','Ethik|Semra','Umweltkunde|Hena'],
+      Do:['Mathematik|Nejla','Englisch|Nejra','Sachkunde|Hena','Deutsch|Semra','Umweltkunde|Hena','Nacharbeit|Tamara','Nacharbeit|Nejla'],
+      Fr:['Englisch|Nejra','Mathematik|Nejla','B/H/S|Amina','Deutsch|Semra','Kunst|Tamara','Kunst|Tamara','Nacharbeit|Nejla'] } },
+    { id:5, hdr:'5. RAZRED   ·   razrednik: Anes Memić   ·   35 časova sedmično', g:{
+      Mo:['Deutsch|Nikolina','Mathematik|Haris','Englisch|Victoria','Informatik|Šemsija','Lebenskunde|Hena','Gesellschaft|Hena','Nacharbeit|Irma'],
+      Di:['Naturkunde|Hena','Englisch|Victoria','Deutsch|Nikolina','Mathematik|Haris','B/H/S|Neira','Nacharbeit|Irma','Nacharbeit|Irma'],
+      Mi:['Deutsch|Nikolina','Ethik|Hena','Englisch|Victoria','B/H/S|Neira','Sport|Anes','Sport|Anes','Mathematik|Haris'],
+      Do:['Naturkunde|Hena','B/H/S|Neira','Deutsch|Nikolina','Englisch|Victoria','Kunst|Tamara','Mathematik|Haris','Grundtechniken|Haris'],
+      Fr:['Deutsch|Nikolina','Mathematik|Haris','B/H/S|Neira','Musik|Tamara','Englisch|Victoria','Nacharbeit|Irma','Nacharbeit|Irma'] } },
+    { id:6, hdr:'6. RAZRED   ·   razrednik: Hena Mušanović   ·   35 časova sedmično', g:{
+      Mo:['B/H/S|Neira','Mathematik|Šemsija','Informatik|Šemsija','Deutsch|Hena','Biologie|Alena','Geschichte|Dina','Französisch|Vedad'],
+      Di:['Mathematik|Šemsija','Deutsch|Hena','Kunst|Tamara','Englisch|Victoria','Musik|Tamara','Erdkunde|Sunita','B/H/S|Neira'],
+      Mi:['Deutsch|Hena','Mathematik|Šemsija','B/H/S|Neira','Englisch|Victoria','Sport|Anes','Sport|Anes','Erdkunde|Sunita'],
+      Do:['Mathematik|Šemsija','Deutsch|Hena','Englisch|Victoria','Ethik|Hena','B/H/S|Neira','Nacharbeit|Hena','Nacharbeit|Hena'],
+      Fr:['Englisch|Victoria','Mathematik|Šemsija','Französisch|Vedad','Deutsch|Hena','Technik|Haris','B/H/S|Neira','Nacharbeit|Hena'] } },
+    { id:7, hdr:'7. RAZRED   ·   razrednik: Nikolina Todorović   ·   35 časova sedmično', g:{
+      Mo:['Mathematik|Šemsija','Englisch|Victoria','Deutsch|Nikolina','Biologie|Alena','Sport|Anes','Sport|Anes','Erdkunde|Sunita'],
+      Di:['Französisch|Vedad','Mathematik|Šemsija','Biologie|Alena','Deutsch|Nikolina','Geschichte|Dina','B/H/S|Neira','Erdkunde|Sunita'],
+      Mi:['Mathematik|Šemsija','B/H/S|Neira','Deutsch|Nikolina','Kunst|Tamara','Englisch|Victoria','Nacharbeit|Hena','Nacharbeit|Nikolina'],
+      Do:['Deutsch|Nikolina','Mathematik|Šemsija','Informatik|Šemsija','B/H/S|Neira','Englisch|Victoria','Französisch|Vedad','Musik|Tamara'],
+      Fr:['Mathematik|Šemsija','Deutsch|Nikolina','Englisch|Victoria','B/H/S|Neira','Ethik|Hena','Technik|Haris','Physik|Haris'] } },
+    { id:8, hdr:'8. RAZRED   ·   razrednik: Neira Kabaš   ·   35 časova sedmično', g:{
+      Mo:['Physik|Haris','Deutsch|Nikolina','B/H/S|Neira','Mathematik|Haris','Sport|Anes','Sport|Anes','Geschichte|Dina'],
+      Di:['Deutsch|Nikolina','Mathematik|Haris','Informatik|Šemsija','Biologie|Alena','Englisch|Victoria','Chemie|Melisa','Geschichte|Dina'],
+      Mi:['Französisch|Vedad','Englisch|Victoria','Musik|Tamara','Deutsch|Nikolina','B/H/S|Neira','Mathematik|Haris','Kunst|Tamara'],
+      Do:['Englisch|Victoria','Deutsch|Nikolina','Physik|Haris','Chemie|Melisa','Mathematik|Haris','B/H/S|Neira','Erdkunde|Sunita'],
+      Fr:['Französisch|Vedad','Englisch|Victoria','Technik|Haris','Deutsch|Nikolina','B/H/S|Neira','Ethik|Hena','Erdkunde|Sunita'] } },
+    { id:9, hdr:'9. RAZRED   ·   razrednik: Victoria Krajina   ·   35 časova sedmično', g:{
+      Mo:['Englisch|Victoria','B/H/S|Neira','Mathematik|Haris','Deutsch|Nikolina','Geschichte|Dina','Biologie|Alena','Ethik|Hena'],
+      Di:['Englisch|Victoria','Deutsch|Nikolina','Mathematik|Haris','Musik|Tamara','Biologie|Alena','Geschichte|Dina','Chemie|Melisa'],
+      Mi:['Englisch|Victoria','Deutsch|Nikolina','Informatik|Šemsija','Physik|Haris','Mathematik|Haris','Erdkunde|Sunita','B/H/S|Neira'],
+      Do:['Physik|Haris','Englisch|Victoria','B/H/S|Neira','Deutsch|Nikolina','Chemie|Melisa','Erdkunde|Sunita','Französisch|Vedad'],
+      Fr:['Mathematik|Haris','Französisch|Vedad','Deutsch|Nikolina','Technik|Haris','Sport|Anes','Sport|Anes','Kunst|Tamara'] } }
+  ];
+
+  function renderTeachers(filter = '') {
+    const q = filter.trim().toLowerCase();
+    const list = TEACHERS.filter(t => t.name.toLowerCase().includes(q));
+    document.getElementById('teachersGridContainer').innerHTML = list.map(t => {
+      let rows = '';
+      for (let p = 0; p < 7; p++) {
+        rows += `<tr><td class="tt-time">${TIMES[p]}</td>`;
+        for (const d of DAYS) {
+          const val = t.g[d][p] || '';
+          const cls = val.startsWith('Nacharbeit') ? ' class="nach-cell"' : '';
+          rows += `<td${cls}>${val || '—'}</td>`;
+        }
+        rows += `</tr>`;
+      }
+      return `<div class="tt-card"><div class="table-scroll"><table class="tt-table"><thead>
+        <tr><th colspan="6" class="tt-banner">${t.name} &nbsp;·&nbsp; ${t.hours} časova</th></tr>
+        <tr class="tt-days"><th>Čas</th><th>Mo</th><th>Di</th><th>Mi</th><th>Do</th><th>Fr</th></tr>
+      </thead><tbody>${rows}</tbody></table></div></div>`;
+    }).join('');
+  }
+
+  function renderClasses(idFilter = 'all') {
+    const list = idFilter === 'all' ? CLASSES : CLASSES.filter(c => String(c.id) === String(idFilter));
+    document.getElementById('classesGridContainer').innerHTML = list.map(c => {
+      let rows = '';
+      for (let p = 0; p < 7; p++) {
+        rows += `<tr><td class="tt-time">${TIMES[p]}</td>`;
+        for (const d of DAYS) {
+          const raw = c.g[d][p] || '';
+          const [subj, tchr] = raw.split('|');
+          const cls = subj && subj.startsWith('Nacharbeit') ? ' class="nach-cell"' : '';
+          rows += `<td${cls}><span class="tt-subj">${subj || '—'}</span><span class="tt-tchr">${tchr || ''}</span></td>`;
+        }
+        rows += `</tr>`;
+      }
+      return `<div class="tt-card"><div class="table-scroll"><table class="tt-table"><thead>
+        <tr><th colspan="6" class="tt-banner">${c.hdr}</th></tr>
+        <tr class="tt-days"><th>Čas</th><th>Mo</th><th>Di</th><th>Mi</th><th>Do</th><th>Fr</th></tr>
+      </thead><tbody>${rows}</tbody></table></div></div>`;
+    }).join('');
+  }
+
+  renderTeachers();
+  renderClasses();
+
+  const teacherInput = document.getElementById('teacherFilter');
+  const classSelect = document.getElementById('classFilter');
+  teacherInput.addEventListener('input', e => renderTeachers(e.target.value));
+  classSelect.addEventListener('change', e => renderClasses(e.target.value));
+
+  // ── 4. TAB SWITCHING & UNIFIED PDF DOWNLOAD ──
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  let savedTeacherFilter = '';
+  let savedClassFilter = 'all';
+
+  window.addEventListener('beforeprint', () => {
+    savedTeacherFilter = teacherInput.value;
+    savedClassFilter = classSelect.value;
+    renderTeachers('');
+    renderClasses('all');
+  });
+
+  window.addEventListener('afterprint', () => {
+    renderTeachers(savedTeacherFilter);
+    renderClasses(savedClassFilter);
+  });
+
+  function downloadUnifiedPDF() {
+    if (!document.body.classList.contains('unlocked')) return;
+    renderTeachers('');
+    renderClasses('all');
+    window.print();
+  }
+</script>
+</body>
+</html>
