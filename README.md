@@ -33,5 +33,6 @@ Bez tačnog PIN-a sadržaj nije čitljiv, ni u izvornom kodu ni u repozitoriju.
 |---|---|
 | `index.html` | Objavljeni, šifrovani dokument |
 | `tools/build.mjs` | Šifrovanje i sastavljanje `index.html` |
+| `assets/idss-logo.png` | Zvanični logotip škole – jedini logo u dokumentu (build ga ugrađuje automatski) |
 | `tools/loader.js` | PIN provjera, dešifrovanje, zaključavanje (ugrađuje se u `index.html`) |
 | `private/source.html` | Otvoreni izvor – samo lokalno, nije u repozitoriju |
