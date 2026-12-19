@@ -8,7 +8,8 @@
   const MAX_PAUSE_MS = 15 * 60 * 1000;
   const FAIL_KEY = 'idss.doc.fails';
 
-  const LOGO_SVG = __LOGO_SVG__;
+  const LOGO_HTML = __LOGO_HTML__;   // official school logo, injected by tools/build.mjs
+  Object.defineProperty(window, 'IDSS_LOGO_HTML', { value: LOGO_HTML, writable: false });
   const PAYLOAD = JSON.parse(document.getElementById('payload').textContent);
 
   const pinInput = document.getElementById('pinInput');
@@ -21,7 +22,7 @@
   let busy = false;
   let idleTimer = 0;
 
-  document.querySelectorAll('[data-logo]').forEach(el => { el.innerHTML = LOGO_SVG; });
+  document.querySelectorAll('[data-logo]').forEach(el => { el.innerHTML = LOGO_HTML; });
 
   // Base64 decode without external libraries
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));

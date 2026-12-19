@@ -19,6 +19,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = path.join(ROOT, 'private', 'source.html');
 const OUTPUT = path.join(ROOT, 'index.html');
 const LOADER = path.join(ROOT, 'tools', 'loader.js');
+const LOGO = path.join(ROOT, 'assets', 'idss-logo.png');   // official school logo - the only logo used
 
 const ITERATIONS = 1_000_000;           // PBKDF2-SHA-256 work factor per PIN guess
 const AAD = 'idss-doc-v1';
@@ -64,14 +65,21 @@ const pinEnd = script.indexOf('// ── 2.');
 if (pinStart < 0 || pinEnd < 0) fail('Sekcije „// ── 1.“ i „// ── 2.“ nisu pronađene u skripti');
 const appScript = script.slice(0, pinStart) + script.slice(pinEnd);
 
-const logoMatch = appScript.match(/const LOGO_SVG = `([\s\S]*?)`;/);
-if (!logoMatch) fail('LOGO_SVG nije pronađen');
+// The official logo replaces whatever logo the source defines (LOGO_SVG)
+const logoRe = /const LOGO_SVG = `[\s\S]*?`;/;
+if (!logoRe.test(appScript)) fail('LOGO_SVG nije pronađen');
+const logoB64 = (await readFile(LOGO).catch(() => fail(`Nema logotipa: ${LOGO}`))).toString('base64');
+const LOGO_HTML = `<img class="idss-logo" src="data:image/png;base64,${logoB64}" alt="Internationale Deutsche Schule Sarajevo" />`;
+const appScriptFinal = appScript.replace(logoRe, () => 'const LOGO_SVG = window.IDSS_LOGO_HTML;');
 
 // Functions called from onclick="" attributes must stay reachable after wrapping
 const exported = [...new Set([...appHtml.matchAll(/on\w+="\s*([A-Za-z_$][\w$]*)\s*\(/g)].map(m => m[1]))]
   .filter(n => n !== 'lockDocument');
-const wrappedJs = `(function(){'use strict';\n${appScript}\n${exported
+const wrappedJs = `(function(){'use strict';\n${appScriptFinal}\n${exported
   .map(n => `if (typeof ${n} === 'function') window.${n} = ${n};`).join('\n')}\n})();`;
+
+// Only the official logo may appear anywhere in the document
+if (/<circle\b|idss-wordmark"/.test(appHtml + appScriptFinal)) fail('Pronađen nezvanični logo (SVG) u dokumentu.');
 
 // ── 2. Encrypt ──
 const pin = await askPin();
@@ -90,7 +98,7 @@ const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, add
 const payload = { v: 1, kdf: 'PBKDF2-SHA-256', it: ITERATIONS, aad: AAD, salt: b64(salt), iv: b64(iv), ct: b64(ct) };
 
 // ── 3. Assemble index.html ──
-const loader = (await readFile(LOADER, 'utf8')).replace('__LOGO_SVG__', () => jsonForScript(logoMatch[1]));
+const loader = (await readFile(LOADER, 'utf8')).replace('__LOGO_HTML__', () => jsonForScript(LOGO_HTML));
 const csp = [
   "default-src 'none'", "script-src 'unsafe-inline'", "style-src 'unsafe-inline'",
   'img-src data:', "font-src 'none'", "connect-src 'none'", "object-src 'none'",
@@ -108,6 +116,11 @@ const out = `<!DOCTYPE html>
 <link rel="icon" href="data:," />
 <title>${PUBLIC_TITLE}</title>
 <style>${style}</style>
+<style>
+  .idss-logo { display: block; height: 46px; width: auto; max-width: 100%; }
+  #lockScreen .idss-logo { height: 58px; margin: 0 auto; }
+  @media print { .idss-logo { height: 40px; } }
+</style>
 </head>
 <body class="locked">
 
